@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>khamiso.dev homepage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0b0a}
+a{color:inherit;text-decoration:none}
+a:hover{color:#ffffff}
+@keyframes kh-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes kh-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.kh-track{animation:kh-marquee 38s linear infinite}
+.kh-dot{animation:kh-pulse 2s ease-in-out infinite}
+.kh-card{transition:border-color .2s ease,transform .2s ease}
+.kh-card:hover{border-color:rgba(74,222,128,.4);transform:translateY(-3px)}
+.kh-card:hover .kh-arrow{color:#4ade80;transform:translate(2px,-2px)}
+.kh-arrow{transition:transform .2s ease,color .2s ease}
+.kh-link:hover{color:#4ade80}
+.kh-row{transition:background .2s ease}.kh-row:hover{background:rgba(74,222,128,0.04)}.kh-row:hover .kh-arrow{color:#4ade80;transform:translate(2px,-2px)}
+.kh-cell{transition:transform .15s ease}
+.kh-cell:hover{transform:scale(1.6)}
+.kh-mob{display:none}
+.kh-noscroll{scrollbar-width:none}.kh-noscroll::-webkit-scrollbar{display:none}
+.kh-root{container-type:inline-size;container-name:kh}
+@container kh (max-width: 720px){.kh-navlinks{display:none !important}.kh-navpill{width:100%;box-sizing:border-box;justify-content:flex-start !important;flex-wrap:nowrap !important;padding-left:18px !important;gap:8px !important}.kh-menubtn{margin-left:auto}.kh-header{top:0 !important;padding:12px 14px 14px !important;background:linear-gradient(#0a0b0a 65%, rgba(10,11,10,0))}.kh-desk{display:none}.kh-mob{display:flex}.kh-sec{padding-left:20px !important;padding-right:20px !important;padding-top:72px !important}.kh-hero{padding-top:40px !important}.kh-h1{font-size:60px !important}.kh-ghwrap{direction:rtl}.kh-herorow{flex-direction:column-reverse;align-items:stretch !important;gap:30px !important}.kh-herorow > div{flex:0 0 auto !important}.kh-expclosed .kh-exp-more{display:none !important}.kh-rowtags{display:none !important}.kh-ghgrid{width:740px;grid-template-columns:repeat(53, 10px) !important}.kh-canvwrap{overflow:hidden;height:330px;align-items:flex-start;padding:0 !important}.kh-canvas{width:165% !important;max-width:none !important;margin:-34px -32.5% 0}[style*="font-size: 12px"]{font-size:13px !important}[style*="font-size: 13px"]{font-size:14px !important}.kh-h2{font-size:28px !important}}
+@keyframes kh-draw{to{stroke-dashoffset:0}}
+@keyframes kh-fill{to{fill-opacity:1}}
+@keyframes kh-side{from{opacity:0;transform:translateX(var(--dx))}to{opacity:1;transform:none}}
+@keyframes kh-lift{0%{transform:translateY(0)}100%{transform:translateY(-100%);visibility:hidden}}
+@keyframes kh-glow{0%,100%{filter:drop-shadow(0 0 0 rgba(74,222,128,0))}50%{filter:drop-shadow(0 0 18px rgba(74,222,128,.55))}}
+.kh-loader{animation:kh-lift .7s cubic-bezier(.7,0,.2,1) 2.5s forwards}
+.kh-stroke{stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0;animation:kh-draw .8s ease-in-out .15s forwards,kh-fill .35s ease-out 1s forwards}
+.kh-semi{animation:kh-glow .9s ease-in-out 1.3s 1}
+.kh-word{opacity:0;animation:kh-side .5s cubic-bezier(.2,.8,.2,1) 1.55s forwards}
+@media (prefers-reduced-motion: reduce){.kh-track,.kh-dot{animation:none}.kh-card,.kh-cell{transition:none}.kh-loader{display:none}}
+</style>
+</helmet>
+<div class="kh-root" style="position: relative; min-height: 100vh; background-color: #0a0b0a; background-image: radial-gradient(900px 520px at 78% -60px, rgba(74,222,128,0.07), transparent 70%), radial-gradient(700px 500px at -10% 1400px, rgba(74,222,128,0.035), transparent 70%); color: #e6e9e6; font-family: 'Geist', 'Inter', system-ui, sans-serif; font-size: 16px; line-height: 1.6; overflow-x: clip">
+
+  <!-- LOADER -->
+  <sc-if value="{{ intro }}" hint-placeholder-val="{{ false }}">
+  <div class="kh-loader" aria-hidden="true" style="position: fixed; inset: 0; z-index: 100; background: #0a0b0a; display: flex; align-items: center; justify-content: center; pointer-events: none">
+    <div style="display: flex; align-items: center; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 700; font-size: clamp(64px, 11vw, 120px); line-height: 1.3; color: #f2f4f2">
+      <span class="kh-word" style="--dx: -28px"><span style="color: rgba(74,222,128,0.6)">&lt;</span>kham</span>
+      <svg class="kh-semi" viewBox="0 -1005 600 1300" style="display: block; height: 1.3em; width: 0.6em; margin-right: -0.1em; overflow: visible">
+        <path class="kh-stroke" pathLength="1" d="M221 -366V-517H379V-366Z" fill="{{accent}}" stroke="{{accent}}" stroke-width="14" stroke-linejoin="miter"></path>
+        <path class="kh-stroke" pathLength="1" d="M228 162L288 0H222V-151H378V-14L312 162Z" fill="{{accent}}" stroke="{{accent}}" stroke-width="14" stroke-linejoin="miter"></path>
+      </svg>
+      <span class="kh-word" style="--dx: 28px">s<span style="color: rgba(74,222,128,0.6)">&gt;</span></span>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- NAV -->
+  <header class="kh-header" style="position: sticky; top: 16px; z-index: 30; display: flex; justify-content: center; padding: 16px 20px 0">
+    <nav aria-label="Main" class="kh-navpill" style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; padding: 6px 6px 6px 18px; border: 1px solid rgba(255,255,255,0.09); border-radius: 999px; background: rgba(12,14,12,0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px">
+      <a href="#top" style="font-weight: 700; font-size: 15px; letter-spacing: 0.02em; color: #f2f4f2; margin-right: 10px"><span style="color: rgba(74,222,128,0.6)">&lt;</span>kham<span style="color: {{accent}}; margin-right: -0.1em">;</span>s<span style="color: rgba(74,222,128,0.6)">&gt;</span></a>
+      <div class="kh-navlinks" style="display: flex; gap: 2px">
+      <a href="#about" class="kh-link" style="padding: 8px 12px; color: #a3aaa3">about</a>
+      <a href="#work" class="kh-link" style="padding: 8px 12px; color: #a3aaa3">work</a>
+      <a href="#experience" class="kh-link" style="padding: 8px 12px; color: #a3aaa3">experience</a>
+      <a href="#services" class="kh-link" style="padding: 8px 12px; color: #a3aaa3">services</a>
+      <a href="#contact" class="kh-link" style="padding: 8px 12px; color: #a3aaa3">contact</a>
+      </div>
+      <button type="button" class="kh-menubtn" onClick="{{ openPalette }}" aria-label="Open menu" style="display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; background: transparent; color: #a3aaa3; font: inherit; cursor: pointer">
+        <svg class="kh-desk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <span class="kh-desk">Ctrl K</span>
+        <svg class="kh-mob" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"></path></svg>
+        <span class="kh-mob">menu</span>
+      </button>
+      <a href="https://khamiso.dev/cv.pdf" style="display: flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 999px; background: {{accent}}; color: #04210f; font-weight: 700">CV ↓</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <div onPointerMove="{{ onBgMove }}" onPointerLeave="{{ onBgLeave }}" style="position: relative; margin-top: -76px; padding-top: 76px; overflow: hidden">
+  <canvas ref="{{ setBg }}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent)"></canvas>
+  <section id="top" class="kh-sec kh-hero" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 72px 32px 56px; box-sizing: border-box; overflow: hidden">
+    
+
+    <div class="kh-herorow" style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+      <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; font-family: 'Geist Mono', monospace; font-size: 13px">
+          <span style="display: flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid rgba(74,222,128,0.22); border-radius: 999px; background: rgba(74,222,128,0.05); color: #d9ddd9">
+            <span class="kh-dot" style="width: 8px; height: 8px; border-radius: 50%; background: {{accent}}"></span>
+            open to freelance
+          </span>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 15px; color: #8f968f"><span style="color: {{accent}}">$</span> whoami</p>
+          <h1 class="kh-h1" style="margin: 0; font-family: 'Geist Mono', monospace; font-weight: 700; font-size: clamp(48px, 7vw, 92px); line-height: 0.98; letter-spacing: -0.045em; color: #f4f6f4">Hussein<br>Khamis</h1>
+        </div>
+
+        <p style="margin: 0; max-width: 32em; font-size: 19px; line-height: 1.55; color: #b4bab4; text-wrap: pretty">Full-stack developer from Beirut. I build web, mobile and desktop software for real businesses, from the database to the last pixel.</p>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 12px">
+          <a href="#work" style="display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 10px; background: {{accent}}; color: #04210f; font-weight: 600">See my work <span aria-hidden="true">→</span></a>
+          <a href="#contact" style="display: flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); color: #e6e9e6; font-weight: 500">Get in touch</a>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-family: 'Geist Mono', monospace; font-size: 13px; color: #8f968f">
+          <span>Beirut, Lebanon · UTC+2</span>
+          <a href="https://github.com/khamis9" style="color: #8f968f">github.com/khamis9</a>
+          <a href="https://www.linkedin.com/in/hussein-khamis-8a648435b" style="color: #8f968f">linkedin</a>
+        </div>
+      </div>
+
+      <div style="flex: 1 1 460px; min-width: 0; display: flex; justify-content: center">
+        <figure id="portrait" style="margin: 0; width: 100%; max-width: 580px; border: 1px solid rgba(255,255,255,0.09); border-radius: 14px; background: rgba(8,10,9,0.9); overflow: hidden; box-shadow: 0 30px 90px -40px rgba(74,222,128,0.22)">
+          <div style="display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.07); font-family: 'Geist Mono', monospace; font-size: 12px; color: #8f968f">
+            <span style="width: 10px; height: 10px; border-radius: 50%; background: #3a3f3a"></span>
+            <span style="width: 10px; height: 10px; border-radius: 50%; background: #3a3f3a"></span>
+            <span style="width: 10px; height: 10px; border-radius: 50%; background: rgba(74,222,128,0.7)"></span>
+            <span style="margin-left: 8px">~/hussein.ascii</span>
+            <span class="kh-desk" style="margin-left: auto">hover to decode</span><span class="kh-mob" style="margin-left: auto">tap to decode</span>
+          </div>
+          <div class="kh-canvwrap" style="padding: 18px 16px 10px; display: flex; justify-content: center">
+            <canvas class="kh-canvas" ref="{{ setCanvas }}" onPointerMove="{{ onMove }}" onPointerDown="{{ onMove }}" onPointerLeave="{{ onLeave }}" role="img" aria-label="Photo of Hussein Khamis that turns into ASCII text under the mouse" style="display: block; width: 100%; max-width: 560px; height: auto; cursor: crosshair; touch-action: pan-y"></canvas>
+          </div>
+          
+        </figure>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- STACK MARQUEE -->
+  <div aria-label="Tech I work with" style="border-top: 1px solid rgba(255,255,255,0.07); border-bottom: 1px solid rgba(255,255,255,0.07); background: rgba(10,12,10,0.85); overflow: hidden">
+    <div class="kh-track" style="display: flex; width: max-content; gap: 44px; padding: 18px 0; font-family: 'Geist Mono', monospace; font-size: 15px; color: #8f968f; white-space: nowrap">
+      <span>Laravel</span><span style="color: rgba(74,222,128,0.55)">/</span><span>React</span><span style="color: rgba(74,222,128,0.55)">/</span><span>Next.js</span><span style="color: rgba(74,222,128,0.55)">/</span><span>React Native</span><span style="color: rgba(74,222,128,0.55)">/</span><span>TypeScript</span><span style="color: rgba(74,222,128,0.55)">/</span><span>Python</span><span style="color: rgba(74,222,128,0.55)">/</span><span>PostgreSQL</span><span style="color: rgba(74,222,128,0.55)">/</span><span>Supabase</span><span style="color: rgba(74,222,128,0.55)">/</span><span>ESP32</span><span style="color: rgba(74,222,128,0.55)">/</span><span>Nutanix</span><span style="color: rgba(74,222,128,0.55)">/</span>
+      <span>Laravel</span><span style="color: rgba(74,222,128,0.55)">/</span><span>React</span><span style="color: rgba(74,222,128,0.55)">/</span><span>Next.js</span><span style="color: rgba(74,222,128,0.55)">/</span><span>React Native</span><span style="color: rgba(74,222,128,0.55)">/</span><span>TypeScript</span><span style="color: rgba(74,222,128,0.55)">/</span><span>Python</span><span style="color: rgba(74,222,128,0.55)">/</span><span>PostgreSQL</span><span style="color: rgba(74,222,128,0.55)">/</span><span>Supabase</span><span style="color: rgba(74,222,128,0.55)">/</span><span>ESP32</span><span style="color: rgba(74,222,128,0.55)">/</span><span>Nutanix</span><span style="color: rgba(74,222,128,0.55)">/</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about" class="kh-sec" style="max-width: 1200px; margin: 0 auto; padding: 112px 32px 0; box-sizing: border-box">
+    <div style="display: flex; align-items: baseline; gap: 16px; margin-bottom: 36px; font-family: 'Geist Mono', monospace">
+      <span style="font-size: 14px; color: {{accent}}">01</span>
+      <h2 class="kh-h2" style="margin: 0; font-size: 36px; font-weight: 500; letter-spacing: -0.03em; color: #f4f6f4">about</h2>
+      <span style="flex: 1; height: 1px; background: rgba(255,255,255,0.08)"></span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px">
+      <div style="grid-column: 1 / -1; min-width: 0; padding: 28px; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; background: rgba(13,15,13,0.9); display: flex; flex-direction: column; gap: 16px">
+        <p style="margin: 0; font-size: 20px; line-height: 1.55; color: #e6e9e6; text-wrap: pretty">I'm a Computer Science graduate from Haigazian University. Since 2024 I've been building software for real clients: a custom ERP for a furniture store and its factory, a POS that runs in two stores, websites and mobile apps.</p>
+        <p style="margin: 0; color: #a3aaa3; text-wrap: pretty">Alongside my full-time job I still take on freelance builds, because I like seeing something I made get used every day.</p>
+      </div>
+      <div style="min-width: 0; padding: 28px; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; background: rgba(13,15,13,0.9); display: flex; flex-direction: column; gap: 10px">
+        <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #8f968f">education</span>
+        <span style="font-size: 22px; font-weight: 600; color: #f4f6f4">BS Computer Science</span>
+        <span style="color: #a3aaa3">Haigazian University, 2026</span>
+      </div>
+      <div style="min-width: 0; padding: 28px; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; background: rgba(13,15,13,0.9); display: flex; flex-direction: column; gap: 10px">
+        <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #8f968f">speaks</span>
+        <span style="font-size: 22px; font-weight: 600; color: #f4f6f4">Arabic, English, French</span>
+        <span style="color: #a3aaa3">Works with clients in Lebanon and abroad.</span>
+      </div>
+      <div style="min-width: 0; padding: 28px; border: 1px solid rgba(74,222,128,0.22); border-radius: 14px; background: rgba(74,222,128,0.04); display: flex; flex-direction: column; gap: 10px">
+        <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: {{accent}}">recognition</span>
+        <span style="font-size: 22px; font-weight: 600; color: #f4f6f4">Sevan Startup Summit 2026</span>
+        <span style="color: #a3aaa3">Ma3akBand, accepted to pitch in Armenia.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" class="kh-sec" style="max-width: 1200px; margin: 0 auto; padding: 112px 32px 0; box-sizing: border-box">
+    <div style="display: flex; align-items: baseline; gap: 16px; margin-bottom: 28px; font-family: 'Geist Mono', monospace">
+      <span style="font-size: 14px; color: {{accent}}">02</span>
+      <h2 class="kh-h2" style="margin: 0; font-size: 36px; font-weight: 500; letter-spacing: -0.03em; color: #f4f6f4">selected work</h2>
+      <span style="flex: 1; height: 1px; background: rgba(255,255,255,0.08)"></span>
+    </div>
+
+    <div role="group" aria-label="Filter projects" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; font-family: 'Geist Mono', monospace; font-size: 14px">
+      <sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="4">
+        <button type="button" onClick="{{ tab.pick }}" aria-pressed="{{ tab.pressed }}" style="{{ tab.style }}">{{ tab.label }}</button>
+      </sc-for>
+    </div>
+
+    <div class="kh-feat" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 16px">
+      <sc-if value="{{ show.zawaya }}" hint-placeholder-val="{{ true }}">
+        <article class="kh-card" style="min-width: 0; box-sizing: border-box; padding: 28px; border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; background: rgba(13,15,13,0.92); display: flex; flex-direction: column; gap: 16px; color: inherit">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #8f968f">
+            <span style="display: flex; gap: 10px"><span style="color: {{accent}}">01</span><span>client · custom ERP</span></span>
+            
+          </div>
+          <h3 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; color: #f4f6f4">Zawaya Home Furniture</h3>
+          <p style="margin: 0; min-height: 3.1em; box-sizing: content-box; display: flex; align-items: center; padding: 10px 14px; border-radius: 10px; background: rgba(74,222,128,0.07); border: 1px solid rgba(74,222,128,0.18); color: #dff5e6; font-weight: 500">Used every day across the store and the factory.</p>
+          <p style="margin: 0; color: #a3aaa3; text-wrap: pretty">A custom ERP with many modules for a furniture store and its factory, built from the client&#39;s own paper forms.</p>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #c9cec9; flex: 1"><li style="display: flex; gap: 10px"><span aria-hidden="true" style="color: {{accent}}">+</span><span>Many modules in one system</span></li><li style="display: flex; gap: 10px"><span aria-hidden="true" style="color: {{accent}}">+</span><span>Built around the client&#39;s real workflow</span></li><li style="display: flex; gap: 10px"><span aria-hidden="true" style="color: {{accent}}">+</span><span>Deployed on the client&#39;s own server</span></li></ul>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #b4bab4"><span style="padding: 4px 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px">Laravel</span><span style="padding: 4px 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px">Inertia</span><span style="padding: 4px 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px">React</span></div>
+        </article>
+      </sc-if>
+      <sc-if value="{{ show.farchat }}" hint-placeholder-val="{{ true }}">
+        <article class="kh-card" style="min-width: 0; box-sizing: border-box; padding: 28px; border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; background: rgba(13,15,13,0.92); display: flex; flex-direction: column; gap: 16px; color: inherit">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #8f968f">
+            <span style="display: flex; gap: 10px"><span style="color: {{accent}}">02</span><span>client · desktop</span></span>
+            
+          </div>
+          <h3 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; color: #f4f6f4">Farchat Al Ahlam POS</h3>
+          <p style="margin: 0; min-height: 3.1em; box-sizing: content-box; display: flex; align-items: center; padding: 10px 14px; border-radius: 10px; background: rgba(74,222,128,0.07); border: 1px solid rgba(74,222,128,0.18); color: #dff5e6; font-weight: 500">Live in two stores.</p>
+          <p style="margin: 0; color: #a3aaa3; text-wrap: pretty">An offline point of sale for a bedding store, built for the shop counter: fast, simple and reliable without internet.</p>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #c9cec9; flex: 1"><li style="display: flex; gap: 10px"><span aria-hidden="true" style="color: {{accent}}">+</span><span>Works fully offline</span></li><li style="display: flex; gap: 10px"><span aria-hidden="true" style="color: {{accent}}">+</span><span>Barcode scanning and thermal receipts</span></li><li style="display: flex; gap: 10px"><span aria-hidden="true" style="color: {{accent}}">+</span><span>User roles and login</span></li></ul>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #b4bab4"><span style="padding: 4px 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px">Python</span><span style="padding: 4px 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px">SQLite</span><span style="padding: 4px 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px">ESC/POS</span></div>
+        </article>
+      </sc-if>
+      <sc-if value="{{ show.ma3ak }}" hint-placeholder-val="{{ true }}">
+        <article class="kh-card" style="min-width: 0; box-sizing: border-box; padding: 28px; border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; background: rgba(13,15,13,0.92); display: flex; flex-direction: column; gap: 16px; color: inherit">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #8f968f">
+            <span style="display: flex; gap: 10px"><span style="color: {{accent}}">03</span><span>hardware · capstone</span></span>
+          </div>
+          <h3 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; color: #f4f6f4">Ma3akBand</h3>
+          <p style="margin: 0; min-height: 3.1em; box-sizing: content-box; display: flex; align-items: center; padding: 10px 14px; border-radius: 10px; background: rgba(74,222,128,0.07); border: 1px solid rgba(74,222,128,0.18); color: #dff5e6; font-weight: 500">Accepted to pitch at Sevan Startup Summit 2026.</p>
+          <p style="margin: 0; color: #a3aaa3; text-wrap: pretty">A wristband and phone app that watch over someone&#39;s health and alert a paired partner when something looks wrong.</p>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #c9cec9; flex: 1"><li style="display: flex; gap: 10px"><span aria-hidden="true" style="color: {{accent}}">+</span><span>ESP32 band with heart rate, stress and motion sensors</span></li><li style="display: flex; gap: 10px"><span aria-hidden="true" style="color: {{accent}}">+</span><span>Streams data over BLE twice a second</span></li><li style="display: flex; gap: 10px"><span aria-hidden="true" style="color: {{accent}}">+</span><span>University-funded capstone</span></li></ul>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #b4bab4"><span style="padding: 4px 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px">ESP32</span><span style="padding: 4px 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px">BLE</span><span style="padding: 4px 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px">React Native</span><span style="padding: 4px 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px">Supabase</span></div>
+        </article>
+      </sc-if>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 14px; margin: 44px 0 6px; font-family: 'Geist Mono', monospace; font-size: 13px; color: #8f968f"><span>more work</span><span style="flex: 1; height: 1px; background: rgba(255,255,255,0.08)"></span></div>
+    <div style="display: flex; flex-direction: column">
+      <sc-if value="{{ show.kidz }}" hint-placeholder-val="{{ true }}">
+        <div class="kh-row" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; padding: 22px 6px; border-bottom: 1px solid rgba(255,255,255,0.08); color: inherit">
+          <span style="flex: 0 0 34px; font-family: 'Geist Mono', monospace; font-size: 12px; color: {{accent}}">04</span>
+          <span style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 19px; font-weight: 600; color: #f4f6f4">Kidz Corner</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #8f968f">client · Lagos</span></span>
+          <span style="flex: 2 1 340px; min-width: 0; color: #a3aaa3">Playground and toy shop site with WhatsApp ordering and an owner admin page.</span>
+          <span class="kh-rowtags" style="flex: 0 1 auto; display: flex; flex-wrap: wrap; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #b4bab4"><span style="padding: 4px 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px">Astro</span><span style="padding: 4px 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px">Supabase</span></span>
+          <span aria-hidden="true" style="width: 14px"></span>
+        </div>
+      </sc-if>
+      <sc-if value="{{ show.dari }}" hint-placeholder-val="{{ true }}">
+        <div class="kh-row" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; padding: 22px 6px; border-bottom: 1px solid rgba(255,255,255,0.08); color: inherit">
+          <span style="flex: 0 0 34px; font-family: 'Geist Mono', monospace; font-size: 12px; color: {{accent}}">05</span>
+          <span style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 19px; font-weight: 600; color: #f4f6f4">Dari</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #8f968f">client · property</span></span>
+          <span style="flex: 2 1 340px; min-width: 0; color: #a3aaa3">Property management for building owners: rentals, maintenance and PDF statements.</span>
+          <span class="kh-rowtags" style="flex: 0 1 auto; display: flex; flex-wrap: wrap; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #b4bab4"><span style="padding: 4px 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px">Laravel</span><span style="padding: 4px 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px">Livewire</span><span style="padding: 4px 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px">Tailwind</span><span style="padding: 4px 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px">MySQL</span></span>
+          <span aria-hidden="true" style="width: 14px"></span>
+        </div>
+      </sc-if>
+      <sc-if value="{{ show.mo3amala }}" hint-placeholder-val="{{ true }}">
+        <a href="https://github.com/khamis9/Mo3amale" class="kh-row" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; padding: 22px 6px; border-bottom: 1px solid rgba(255,255,255,0.08); color: inherit">
+          <span style="flex: 0 0 34px; font-family: 'Geist Mono', monospace; font-size: 12px; color: {{accent}}">06</span>
+          <span style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 19px; font-weight: 600; color: #f4f6f4">Mo3amala</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #8f968f">hackathon</span></span>
+          <span style="flex: 2 1 340px; min-width: 0; color: #a3aaa3">AI paralegal agent for Lebanese paperwork, built at AlphaHack 2026. I built the frontend.</span>
+          <span class="kh-rowtags" style="flex: 0 1 auto; display: flex; flex-wrap: wrap; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #b4bab4"><span style="padding: 4px 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px">Next.js</span><span style="padding: 4px 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px">Supabase</span></span>
+          <span class="kh-arrow" aria-hidden="true" style="font-size: 14px; line-height: 1; color: #8f968f">↗</span>
+        </a>
+      </sc-if>
+      <sc-if value="{{ show.nextthursday }}" hint-placeholder-val="{{ true }}">
+        <a href="https://github.com/khamis9/NextThursday" class="kh-row" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; padding: 22px 6px; border-bottom: 1px solid rgba(255,255,255,0.08); color: inherit">
+          <span style="flex: 0 0 34px; font-family: 'Geist Mono', monospace; font-size: 12px; color: {{accent}}">07</span>
+          <span style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 19px; font-weight: 600; color: #f4f6f4">NextThursday</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #8f968f">personal · mobile</span></span>
+          <span style="flex: 2 1 340px; min-width: 0; color: #a3aaa3">Task manager with location-tagged tasks, a map, a calendar and its own API.</span>
+          <span class="kh-rowtags" style="flex: 0 1 auto; display: flex; flex-wrap: wrap; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #b4bab4"><span style="padding: 4px 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px">React Native</span><span style="padding: 4px 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px">Express</span><span style="padding: 4px 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px">PostgreSQL</span></span>
+          <span class="kh-arrow" aria-hidden="true" style="font-size: 14px; line-height: 1; color: #8f968f">↗</span>
+        </a>
+      </sc-if>
+      <sc-if value="{{ show.proxy }}" hint-placeholder-val="{{ true }}">
+        <a href="https://github.com/khamis9/proxy-caching-server" class="kh-row" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; padding: 22px 6px; border-bottom: 1px solid rgba(255,255,255,0.08); color: inherit">
+          <span style="flex: 0 0 34px; font-family: 'Geist Mono', monospace; font-size: 12px; color: {{accent}}">08</span>
+          <span style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 19px; font-weight: 600; color: #f4f6f4">Proxy Caching Server</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #8f968f">personal · networking</span></span>
+          <span style="flex: 2 1 340px; min-width: 0; color: #a3aaa3">Multithreaded HTTP proxy on raw Python sockets, with caching and HTTPS tunneling.</span>
+          <span class="kh-rowtags" style="flex: 0 1 auto; display: flex; flex-wrap: wrap; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #b4bab4"><span style="padding: 4px 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px">Python</span><span style="padding: 4px 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px">Sockets</span></span>
+          <span class="kh-arrow" aria-hidden="true" style="font-size: 14px; line-height: 1; color: #8f968f">↗</span>
+        </a>
+      </sc-if>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="kh-sec" style="max-width: 1200px; margin: 0 auto; padding: 112px 32px 0; box-sizing: border-box">
+    <div style="display: flex; align-items: baseline; gap: 16px; margin-bottom: 36px; font-family: 'Geist Mono', monospace">
+      <span style="font-size: 14px; color: {{accent}}">03</span>
+      <h2 class="kh-h2" style="margin: 0; font-size: 36px; font-weight: 500; letter-spacing: -0.03em; color: #f4f6f4">experience</h2>
+      <span style="flex: 1; height: 1px; background: rgba(255,255,255,0.08)"></span>
+    </div>
+
+    <ol class="{{ expClass }}" style="list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255,255,255,0.08)">
+      <li style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 26px 0; border-bottom: 1px solid rgba(255,255,255,0.08)">
+        <span style="flex: 0 0 200px; font-family: 'Geist Mono', monospace; font-size: 14px; color: {{accent}}">Oct 2026 — now</span>
+        <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 20px; font-weight: 600; color: #f4f6f4">Presales Engineer · ProIT</span>
+          <span style="color: #a3aaa3">HPE server and storage configurations for tenders, client pitches on Nutanix, OpenNebula and TrueNAS.</span>
+        </div>
+      </li>
+      <li style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 26px 0; border-bottom: 1px solid rgba(255,255,255,0.08)">
+        <span style="flex: 0 0 200px; font-family: 'Geist Mono', monospace; font-size: 14px; color: #8f968f">May — Oct 2026</span>
+        <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 20px; font-weight: 600; color: #f4f6f4">Oracle APEX Developer Intern · Do360</span>
+          <span style="color: #a3aaa3">Built APEX apps and the print report layout the company plans to use as its standard template.</span>
+        </div>
+      </li>
+      <li style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 26px 0; border-bottom: 1px solid rgba(255,255,255,0.08)">
+        <span style="flex: 0 0 200px; font-family: 'Geist Mono', monospace; font-size: 14px; color: #8f968f">2024 — now</span>
+        <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 20px; font-weight: 600; color: #f4f6f4">Freelance Software Developer</span>
+          <span style="color: #a3aaa3">Web, mobile and desktop systems for clients in Lebanon and Nigeria.</span>
+        </div>
+      </li>
+      <li class="kh-exp-more" style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 26px 0; border-bottom: 1px solid rgba(255,255,255,0.08)">
+        <span style="flex: 0 0 200px; font-family: 'Geist Mono', monospace; font-size: 14px; color: #8f968f">Jun — Aug 2025</span>
+        <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 20px; font-weight: 600; color: #f4f6f4">Full-Stack Engineer Intern · SE Factory</span>
+          <span style="color: #a3aaa3">8-week bootcamp building full-stack apps with Laravel, Docker and AWS in agile teams.</span>
+        </div>
+      </li>
+      <li class="kh-exp-more" style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 26px 0; border-bottom: 1px solid rgba(255,255,255,0.08)">
+        <span style="flex: 0 0 200px; font-family: 'Geist Mono', monospace; font-size: 14px; color: #8f968f">2024 — now</span>
+        <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 20px; font-weight: 600; color: #f4f6f4">Coding &amp; Robotics Tutor · Coducators, Kalimat</span>
+          <span style="color: #a3aaa3">Taught programming and robotics, and ran student projects and a summer camp.</span>
+        </div>
+      </li>
+    </ol>
+    <button type="button" class="kh-mob" onClick="{{ toggleExp }}" style="margin-top: 16px; min-height: 44px; padding: 0 16px; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; background: transparent; color: #c9cec9; font: 500 14px 'Geist Mono', ui-monospace, monospace; cursor: pointer">{{ expLabel }}</button>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="kh-sec" style="max-width: 1200px; margin: 0 auto; padding: 112px 32px 0; box-sizing: border-box">
+    <div style="display: flex; align-items: baseline; gap: 16px; margin-bottom: 36px; font-family: 'Geist Mono', monospace">
+      <span style="font-size: 14px; color: {{accent}}">04</span>
+      <h2 class="kh-h2" style="margin: 0; font-size: 36px; font-weight: 500; letter-spacing: -0.03em; color: #f4f6f4">what I do</h2>
+      <span style="flex: 1; height: 1px; background: rgba(255,255,255,0.08)"></span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px">
+      <div style="min-width: 0; padding: 28px; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; background: rgba(13,15,13,0.9); display: flex; flex-direction: column; gap: 12px">
+        <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: {{accent}}">01</span>
+        <h3 style="margin: 0; font-size: 22px; font-weight: 600; color: #f4f6f4">Full-stack web apps</h3>
+        <p style="margin: 0; color: #a3aaa3">End-to-end builds: data model, backend, and a frontend that feels obvious to use.</p>
+      </div>
+      <div style="min-width: 0; padding: 28px; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; background: rgba(13,15,13,0.9); display: flex; flex-direction: column; gap: 12px">
+        <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: {{accent}}">02</span>
+        <h3 style="margin: 0; font-size: 22px; font-weight: 600; color: #f4f6f4">APIs &amp; backend systems</h3>
+        <p style="margin: 0; color: #a3aaa3">REST/JSON APIs, auth, and integrations designed to hold up under real traffic.</p>
+      </div>
+      <div style="min-width: 0; padding: 28px; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; background: rgba(13,15,13,0.9); display: flex; flex-direction: column; gap: 12px">
+        <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: {{accent}}">03</span>
+        <h3 style="margin: 0; font-size: 22px; font-weight: 600; color: #f4f6f4">Database design</h3>
+        <p style="margin: 0; color: #a3aaa3">Schemas and queries that stay fast and sane as the data grows.</p>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 48px; margin-top: 56px">
+      <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+        <h3 style="margin: 0 0 14px; font-family: 'Geist Mono', monospace; font-size: 15px; font-weight: 500; color: #8f968f">how I work</h3>
+        <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+          <li style="display: flex; gap: 20px; padding: 18px 0; border-top: 1px solid rgba(255,255,255,0.08)">
+            <span style="flex: 0 0 auto; font-family: 'Geist Mono', monospace; font-size: 13px; color: {{accent}}; padding-top: 3px">01</span>
+            <span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 18px; font-weight: 600; color: #f4f6f4">Discovery call</span><span style="color: #a3aaa3">We talk through what you need, walk through the rough edges, and figure out if it&#39;s a fit. No charge, no pressure.</span></span>
+          </li>
+          <li style="display: flex; gap: 20px; padding: 18px 0; border-top: 1px solid rgba(255,255,255,0.08)">
+            <span style="flex: 0 0 auto; font-family: 'Geist Mono', monospace; font-size: 13px; color: {{accent}}; padding-top: 3px">02</span>
+            <span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 18px; font-weight: 600; color: #f4f6f4">Design &amp; build</span><span style="color: #a3aaa3">I scope it, share progress as I go, and flag anything that changes the plan early rather than at the end.</span></span>
+          </li>
+          <li style="display: flex; gap: 20px; padding: 18px 0; border-top: 1px solid rgba(255,255,255,0.08)">
+            <span style="flex: 0 0 auto; font-family: 'Geist Mono', monospace; font-size: 13px; color: {{accent}}; padding-top: 3px">03</span>
+            <span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 18px; font-weight: 600; color: #f4f6f4">Launch &amp; handoff</span><span style="color: #a3aaa3">Shipped, documented, and handed off cleanly. Available for questions after launch.</span></span>
+          </li>
+        </ol>
+      </div>
+      <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+        <h3 style="margin: 0 0 14px; font-family: 'Geist Mono', monospace; font-size: 15px; font-weight: 500; color: #8f968f">how I build</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 1px; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; overflow: hidden; background: rgba(255,255,255,0.08)">
+          <div style="padding: 20px; background: #0d0f0d; display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 600; color: #f4f6f4">Security</span><span style="font-size: 15px; color: #a3aaa3">Auth, input handling, and secrets are treated as first-class, not an afterthought.</span></div>
+          <div style="padding: 20px; background: #0d0f0d; display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 600; color: #f4f6f4">Performance</span><span style="font-size: 15px; color: #a3aaa3">Pages load fast and queries stay efficient as data grows, not just in the demo.</span></div>
+          <div style="padding: 20px; background: #0d0f0d; display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 600; color: #f4f6f4">Code quality</span><span style="font-size: 15px; color: #a3aaa3">Code that the next person, often future me, can read and change without fear.</span></div>
+          <div style="padding: 20px; background: #0d0f0d; display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 600; color: #f4f6f4">Communication</span><span style="font-size: 15px; color: #a3aaa3">Clear updates on progress and blockers, so there are no surprises at launch.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GITHUB -->
+  <section id="github" class="kh-sec" style="max-width: 1200px; margin: 0 auto; padding: 112px 32px 0; box-sizing: border-box">
+    <div style="display: flex; align-items: baseline; gap: 16px; margin-bottom: 36px; font-family: 'Geist Mono', monospace">
+      <span style="font-size: 14px; color: {{accent}}">05</span>
+      <h2 class="kh-h2" style="margin: 0; font-size: 36px; font-weight: 500; letter-spacing: -0.03em; color: #f4f6f4">github</h2>
+      <span style="flex: 1; height: 1px; background: rgba(255,255,255,0.08)"></span>
+    </div>
+    <div style="padding: 28px; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; background: rgba(13,15,13,0.92); display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: 'Geist Mono', monospace; font-size: 14px">
+        <span style="color: #e6e9e6">[LIVE COUNT] contributions in the last year</span>
+        <a href="https://github.com/khamis9" class="kh-link" style="color: {{accent}}">@khamis9 ↗</a>
+      </div>
+      <div class="kh-noscroll kh-ghwrap" style="overflow-x: auto">
+        <div class="kh-ghgrid" aria-hidden="true" style="display: grid; grid-template-columns: repeat(53, minmax(0, 1fr)); grid-template-rows: repeat(7, auto); grid-auto-flow: column; gap: 4px; direction: ltr">
+          <sc-for list="{{ cells }}" as="cell" hint-placeholder-count="371">
+            <span class="kh-cell" style="{{ cell.style }}"></span>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #8f968f">
+        <span>Sample pattern in this mockup. The real site pulls it live from GitHub.</span>
+        <span style="display: flex; align-items: center; gap: 6px">less
+          <span style="width: 12px; height: 12px; border-radius: 3px; background: rgba(255,255,255,0.06)"></span>
+          <span style="width: 12px; height: 12px; border-radius: 3px; background: rgba(74,222,128,0.25)"></span>
+          <span style="width: 12px; height: 12px; border-radius: 3px; background: rgba(74,222,128,0.5)"></span>
+          <span style="width: 12px; height: 12px; border-radius: 3px; background: rgba(74,222,128,0.75)"></span>
+          <span style="width: 12px; height: 12px; border-radius: 3px; background: {{accent}}"></span>
+        more</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="kh-sec" style="max-width: 1200px; margin: 0 auto; padding: 112px 32px 0; box-sizing: border-box">
+    <div style="display: flex; align-items: baseline; gap: 16px; margin-bottom: 36px; font-family: 'Geist Mono', monospace">
+      <span style="font-size: 14px; color: {{accent}}">06</span>
+      <h2 class="kh-h2" style="margin: 0; font-size: 36px; font-weight: 500; letter-spacing: -0.03em; color: #f4f6f4">stack</h2>
+      <span style="flex: 1; height: 1px; background: rgba(255,255,255,0.08)"></span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 1px; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; overflow: hidden; background: rgba(255,255,255,0.08)">
+      <div style="padding: 24px; background: #0d0f0d; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: {{accent}}">languages</span><span style="color: #c9cec9; line-height: 1.8">TypeScript, JavaScript, PHP, Python, SQL, Java, C++, C#</span></div>
+      <div style="padding: 24px; background: #0d0f0d; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: {{accent}}">web &amp; mobile</span><span style="color: #c9cec9; line-height: 1.8">React, Next.js, Laravel, Inertia, Node.js, Express, Astro, Tailwind, React Native</span></div>
+      <div style="padding: 24px; background: #0d0f0d; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: {{accent}}">data</span><span style="color: #c9cec9; line-height: 1.8">PostgreSQL, SQLite, MongoDB, Prisma, Supabase, Oracle APEX</span></div>
+      <div style="padding: 24px; background: #0d0f0d; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: {{accent}}">infra</span><span style="color: #c9cec9; line-height: 1.8">Nutanix, HPE OCA, Linux, KVM, Docker, AWS EC2, Vercel</span></div>
+      <div style="padding: 24px; background: #0d0f0d; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: {{accent}}">hardware</span><span style="color: #c9cec9; line-height: 1.8">ESP32, Arduino, BLE, thermal printers, barcode scanners</span></div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="kh-sec" style="max-width: 1200px; margin: 0 auto; padding: 112px 32px 0; box-sizing: border-box">
+    <div style="display: flex; align-items: baseline; gap: 16px; margin-bottom: 36px; font-family: 'Geist Mono', monospace">
+      <span style="font-size: 14px; color: {{accent}}">07</span>
+      <h2 class="kh-h2" style="margin: 0; font-size: 36px; font-weight: 500; letter-spacing: -0.03em; color: #f4f6f4">what clients say</h2>
+      <span style="flex: 1; height: 1px; background: rgba(255,255,255,0.08)"></span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 16px">
+      <figure style="margin: 0; padding: 28px; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; background: rgba(13,15,13,0.92); display: flex; flex-direction: column; gap: 18px">
+        <span aria-label="5 out of 5 stars" role="img" style="font-family: 'Geist Mono', monospace; letter-spacing: 0.2em; color: {{accent}}">★★★★★</span>
+        <blockquote style="margin: 0; font-size: 22px; line-height: 1.45; color: #f4f6f4">"Very professional and fast service."</blockquote>
+        <figcaption style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #8f968f">Bob Khamis · EPI Holding</figcaption>
+      </figure>
+      <div style="padding: 28px; border: 1px dashed rgba(255,255,255,0.14); border-radius: 14px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px">
+        <span style="font-size: 20px; font-weight: 600; color: #f4f6f4">Worked with me?</span>
+        <span style="color: #a3aaa3">Leave a short review about the project we did together.</span>
+        <a href="#reviews" style="display: flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16); color: #e6e9e6; font-weight: 500">Write a review</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="kh-sec" style="max-width: 1200px; margin: 0 auto; padding: 112px 32px 0; box-sizing: border-box">
+    <div style="display: flex; align-items: baseline; gap: 16px; margin-bottom: 36px; font-family: 'Geist Mono', monospace">
+      <span style="font-size: 14px; color: {{accent}}">08</span>
+      <h2 class="kh-h2" style="margin: 0; font-size: 36px; font-weight: 500; letter-spacing: -0.03em; color: #f4f6f4">common questions</h2>
+      <span style="flex: 1; height: 1px; background: rgba(255,255,255,0.08)"></span>
+    </div>
+    <div style="display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,0.08)">
+      <sc-for list="{{ faqs }}" as="q" hint-placeholder-count="5">
+        <div style="border-bottom: 1px solid rgba(255,255,255,0.08)">
+          <button type="button" onClick="{{ q.toggle }}" aria-expanded="{{ q.expanded }}" style="width: 100%; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 4px; border: 0; background: transparent; color: #f4f6f4; font: 600 18px 'Geist', system-ui, sans-serif; text-align: left; cursor: pointer">
+            <span>{{ q.q }}</span>
+            <span aria-hidden="true" style="{{ q.iconStyle }}">+</span>
+          </button>
+          <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0; padding: 0 4px 22px; max-width: 46em; color: #a3aaa3">{{ q.a }}</p>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="kh-sec" style="max-width: 1200px; margin: 0 auto; padding: 112px 32px 96px; box-sizing: border-box">
+    <div style="display: flex; align-items: baseline; gap: 16px; margin-bottom: 36px; font-family: 'Geist Mono', monospace">
+      <span style="font-size: 14px; color: {{accent}}">09</span>
+      <h2 class="kh-h2" style="margin: 0; font-size: 36px; font-weight: 500; letter-spacing: -0.03em; color: #f4f6f4">contact</h2>
+      <span style="flex: 1; height: 1px; background: rgba(255,255,255,0.08)"></span>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 48px">
+      <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+        <p style="margin: 0; font-family: 'Geist Mono', monospace; font-weight: 700; font-size: clamp(36px, 5vw, 60px); line-height: 1.02; letter-spacing: -0.04em; color: #f4f6f4">Have something<br>to build<span style="color: {{accent}}">?</span></p>
+        <p style="margin: 0; max-width: 28em; color: #a3aaa3">Tell me what you need and I&#39;ll follow up to set up a quick call.</p>
+        <div style="display: flex; flex-direction: column; gap: 4px; font-family: 'Geist Mono', monospace; font-size: 15px">
+          <a href="mailto:khamishussein2003@gmail.com" style="display: flex; align-items: center; min-height: 44px; color: #e6e9e6">khamishussein2003@gmail.com</a>
+          <a href="https://wa.me/96181396666" style="display: flex; align-items: center; min-height: 44px; color: #e6e9e6">WhatsApp · +961 81 396 666</a>
+          <a href="https://github.com/khamis9" style="display: flex; align-items: center; min-height: 44px; color: #e6e9e6">github.com/khamis9</a>
+        </div>
+      </div>
+      <form style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 28px; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; background: rgba(13,15,13,0.92)">
+        <label style="display: flex; flex-direction: column; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 13px; color: #a3aaa3">name
+          <input type="text" name="name" style="min-height: 44px; padding: 0 14px; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; background: #0a0b0a; color: #e6e9e6; font: 16px 'Geist', system-ui, sans-serif"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 13px; color: #a3aaa3">email
+          <input type="email" name="email" style="min-height: 44px; padding: 0 14px; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; background: #0a0b0a; color: #e6e9e6; font: 16px 'Geist', system-ui, sans-serif"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 13px; color: #a3aaa3">what are you building?
+          <textarea name="message" rows="4" style="padding: 12px 14px; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; background: #0a0b0a; color: #e6e9e6; font: 16px 'Geist', system-ui, sans-serif; resize: vertical"></textarea></label>
+        <button type="button" style="min-height: 48px; border: 0; border-radius: 10px; background: {{accent}}; color: #04210f; font: 600 16px 'Geist', system-ui, sans-serif; cursor: pointer">Send message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="border-top: 1px solid rgba(255,255,255,0.08); background: rgba(8,9,8,0.9)">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 28px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: 'Geist Mono', monospace; font-size: 13px; color: #8f968f">
+      <span><span style="color: #e6e9e6; font-weight: 700"><span style="color: rgba(74,222,128,0.6)">&lt;</span>kham<span style="color: {{accent}}; margin-right: -0.1em">;</span>s<span style="color: rgba(74,222,128,0.6)">&gt;</span></span> · © 2026 Hussein Khamis</span>
+      <span>built with Next.js · press Ctrl K anywhere</span>
+    </div>
+  </footer>
+
+  <!-- COMMAND PALETTE -->
+  <sc-if value="{{ paletteOpen }}" hint-placeholder-val="{{ false }}">
+    <div class="kh-overlay" style="position: fixed; inset: 0; z-index: 50; background: rgba(5,6,5,0.82); display: flex; justify-content: center; align-items: flex-start; padding: 120px 20px 20px">
+      <div role="dialog" aria-label="Command menu" style="width: 100%; max-width: 560px; border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; background: #0e100e; box-shadow: 0 40px 100px rgba(0,0,0,0.6); overflow: hidden; font-family: 'Geist Mono', monospace">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 16px 18px; border-bottom: 1px solid rgba(255,255,255,0.08); color: #8f968f; font-size: 15px">
+          <span style="color: {{accent}}">&gt;</span><span>type a command or search…</span>
+          <button type="button" onClick="{{ closePalette }}" aria-label="Close command menu" style="margin-left: auto; min-height: 32px; padding: 0 10px; border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; background: transparent; color: #8f968f; font: inherit; font-size: 12px; cursor: pointer">esc</button>
+        </div>
+        <div style="padding: 8px; display: flex; flex-direction: column; font-size: 14px">
+          <span style="padding: 8px 12px; font-size: 12px; color: #8f968f">navigate</span>
+          <a href="#about" onClick="{{ closePalette }}" style="display: flex; justify-content: space-between; min-height: 40px; align-items: center; padding: 0 12px; border-radius: 8px; background: rgba(74,222,128,0.08); color: #e6e9e6">About <span style="color: #8f968f">01</span></a>
+          <a href="#work" onClick="{{ closePalette }}" style="display: flex; justify-content: space-between; min-height: 40px; align-items: center; padding: 0 12px; border-radius: 8px; color: #c9cec9">Selected work <span style="color: #8f968f">02</span></a>
+          <a href="#experience" onClick="{{ closePalette }}" style="display: flex; justify-content: space-between; min-height: 40px; align-items: center; padding: 0 12px; border-radius: 8px; color: #c9cec9">Experience <span style="color: #8f968f">03</span></a>
+          <a href="#services" onClick="{{ closePalette }}" style="display: flex; justify-content: space-between; min-height: 40px; align-items: center; padding: 0 12px; border-radius: 8px; color: #c9cec9">Services <span style="color: #8f968f">04</span></a>
+          <a href="#faq" onClick="{{ closePalette }}" style="display: flex; justify-content: space-between; min-height: 40px; align-items: center; padding: 0 12px; border-radius: 8px; color: #c9cec9">FAQ <span style="color: #8f968f">08</span></a>
+          <a href="#contact" onClick="{{ closePalette }}" style="display: flex; justify-content: space-between; min-height: 40px; align-items: center; padding: 0 12px; border-radius: 8px; color: #c9cec9">Contact <span style="color: #8f968f">09</span></a>
+          <span style="padding: 8px 12px; font-size: 12px; color: #8f968f">actions</span>
+          <a href="https://khamiso.dev/cv.pdf" style="display: flex; justify-content: space-between; min-height: 40px; align-items: center; padding: 0 12px; border-radius: 8px; color: #c9cec9">Download CV <span style="color: #8f968f">↓</span></a>
+          <a href="mailto:khamishussein2003@gmail.com" style="display: flex; justify-content: space-between; min-height: 40px; align-items: center; padding: 0 12px; border-radius: 8px; color: #c9cec9">Email me <span style="color: #8f968f">↗</span></a>
+          <a href="https://github.com/khamis9" style="display: flex; justify-content: space-between; min-height: 40px; align-items: center; padding: 0 12px; border-radius: 8px; color: #c9cec9">Open GitHub <span style="color: #8f968f">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#4ade80","options":["#4ade80","#22c55e","#34d399","#a3e635"]},"bg":{"editor":"enum","options":["dots","letters","threads","none"],"default":"letters"},"intro":{"editor":"boolean","default":true},"startPalette":{"editor":null},"$preview":{"width":1440,"height":7100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { filter: 'all', paletteOpen: !!props.startPalette, expOpen: false, faq: 0 };
+    this.toggleExp = () => this.setState({ expOpen: !this.state.expOpen });
+    this.cv = null; this.mouse = null; this.raf = 0; this.start = 0; this.cells = null;
+    this.setCanvas = (el) => { if (el && el !== this.cv) { this.cv = el; this.initAscii(); } };
+    this.HOLD = 900; this.FADE = 220; this.last = null;
+    this.onMove = (e) => { if (!this.cv || this.reduce || !this.cells) return; const r = this.cv.getBoundingClientRect(); const s = this.W / r.width; const p = { x: (e.clientX - r.left) * s, y: (e.clientY - r.top) * s }; const q = this.last || p; const d = Math.hypot(p.x - q.x, p.y - q.y); const n = Math.max(1, Math.ceil(d / 5)); for (let j = 1; j <= n; j++) this.touch(q.x + (p.x - q.x) * j / n, q.y + (p.y - q.y) * j / n); this.last = p; this.kick(); };
+    this.onLeave = () => { this.last = null; };
+    this.openPalette = () => this.setState({ paletteOpen: true });
+    this.closePalette = () => this.setState({ paletteOpen: false });
+    this.bg = null; this.bgMouse = null; this.bgRaf = 0;
+    this.setBg = (el) => { if (el && el !== this.bg) { this.bg = el; this.initBg(); } };
+    this.onBgMove = (e) => { if (!this.bg) return; const r = this.bg.getBoundingClientRect(); this.bgMouse = { x: e.clientX - r.left, y: e.clientY - r.top }; this.kickBg(); };
+    this.onBgLeave = () => { this.bgMouse = null; this.kickBg(); };
+  }
+  grid() { return ["000000000000000000000000000000000000000000000000000000033000000000000000000000000000000000000000000000000000000000000000000000000000", "000000000000000000000000000000000000000000000000002322233223346666677643453000000000000000000000000000000000000000000000000000000000", "000000000000000000000000000000000000000000000000377777676666565666666666666765333000000000000000000000000000000000000000000000000000", "000000000000000000000000000000000000000000000037776556765457658666655566555556667330000000000000000000000000000000000000000000000000", "000000000000000000000000000000000000000000003387655567656775664556776575666767566677300000000000000000000000000000000000000000000000", "000000000000000000000000000000000000000000377775644676756655765565676677668777776666754730000000000000000000000000000000000000000000", "000000000000000000000000000000000000000367766566435767778768897677767788677655555655677773000000000000000000000000000000000000000000", "000000000000000000000000000000000000006545677665567767678778865788566767767667665766667868000000000000000000000000000000000000000000", "000000000000000000000000000000000003448346568788677566354457766784565674546756565455765667300000000000000000000000000000000000000000", "000000000000000000000000000000000037677466667636643535577657666655567666456877454555465656400000000000000000000000000000000000000000", "000000000000000000000000000000000048546767788647684745466555677776665577433654344466665557732000000000000000000000000000000000000000", "000000000000000000000000000000000038657665488687674456556567787777776565655454364444566657763000000000000000000000000000000000000000", "000000000000000000000000000000000265865443235535445765777777777777777656555554455754465666776000000000000000000000000000000000000000", "000000000000000000000000000000000000677854322232457666565677777777777787776555545446456656764000000000000000000000000000000000000000", "000000000000000000000000000000000000398543222344455555566677877877778777787777666665467665652000000000000000000000000000000000000000", "000000000000000000000000000000000000286556222555554454434335787877778776755456666555345665573000000000000000000000000000000000000000", "000000000000000000000000000000000000036634546656667777776543466777776664222233345654454455570000000000000000000000000000000000000000", "000000000000000000000000000000000000027436765975666778999888766898887667788877765555342335720000000000000000000000000000000000000000", "000000000000000000000000000000000000003737665366545566544876766456656688889986666555476547200000000000000000000000000000000000000000", "000000000000000000000000000000000000000477446586555345577655567446635777832255544445554580000000000000000000000000000000000000000000", "000000000000000000000000000000000000000578545676666555566677666499994655555543354445535920000000000000000000000000000000000000000000", "000000000000000000000000000000000000000875643566677766666777684887797666666655555445447200000000000000000000000000000000000000000000", "000000000000000000000000000000000000000987753467656677777777857977779587766666666545483000000000000000000000000000000000000000000000", "000000000000000000000000000000000000000287774456666666777898648877778879777766666555650000000000000000000000000000000000000000000000", "000000000000000000000000000000000000000097785444578889999886898877777998999987766676920000000000000000000000000000000000000000000000", "000000000000000000000000000000000000000009887555555566767778988888888888999999876666200000000000000000000000000000000000000000000000", "000000000000000000000000000000000000000009779555555666777778665456665477677776555569000000000000000000000000000000000000000000000000", "000000000000000000000000000000000000000004889655555566677878975445334678777776555669000000000000000000000000000000000000000000000000", "000000000000000000000000000000000000000000000855655677778889975556435877777766555995000000000000000000000000000000000000000000000000", "000000000000000000000000000000000000000000000865565677566788889888654498888776558000000000000000000000000000000000000000000000000000", "000000000000000000000000000000000000000000025655665675556899888999999998667766557510000000000000000000000000000000000000000000000000", "000000000000000000000000000000000000000026543245566666779878877766666678765765553236100000000000000000000000000000000000000000000000", "000000000000000000000000000000000000002644332223555556677667888899998777776655432223450000000000000000000000000000000000000000000000", "000000000000000000000000000000000000264433332222345566656655678999876677766554222222336100000000000000000000000000000000000000000000", "000000000000000000000000000000000004444433332222254556665555444333334455666562222222334610000000000000000000000000000000000000000000", "000000000000000000000000000000000044333333333222254346677788999999887787865562222222333480000000000000000000000000000000000000000000", "000000000000000000000000000000000333333333333222254433578787777777777777555562222223334452000000000000000000000000000000000000000000", "000000000000000000000000000000002233334333332222254443336678777777887665555572222223334457000000000000000000000000000000000000000000", "000000000000000000000000000000002233343333332222364444332334667777654445566672322223434455700000000000000000000000000000000000000000", "000000000000000000000000000000021234343333332225555555433322222222233455766752332222434455520000000000000000000000000000000000000000", "000000000000000000000000000000021234333333333356655666543344433333444567666832222223434445520000000000000000000000000000000000000000", "000000000000000000000000000000011233422333333366666666654445665556666666667323332333334444568410000000000000000000000000000000000000", "000000000000000000000000000000011223333333333376666566675544445556566666684333333333333334354556422000000000000000000000000000000000", "000000000000000000000000000000011223333333333348666666676655555555666666753333333333333332333333332110000000000000000000000000000000", "000000000000000000000000000000011123333334443335866666666665555555666667543333333333223223333333221110000000000000000000000000000000", "000000000000000000000000000000011112333333344433776666666666555556667654444433333322222333333333221110000000000000000000000000000000", "000000000000000000000000000000011111233444444444497777666666655556664444333333333222223333333332221110000000000000000000000000000000", "000000000000000000000000000000011112222345444444469777777776666654444333333332222223333333333332211110000000000000000000000000000000", "000000000000000000000000000000011112222223455444466887777977665443333333322222222333333333333322111110000000000000000000000000000000", "000000000000000000000000000000011111223322223444345578677455333322222211222111233333333333333222111110000000000000000000000000000000", "000000000000000000000000000000011111222222222123335443664532222111111212112222222332223323322221111110000000000000000000000000000000", "000000000000000000000000000000011111122222222222115432455222221112112222222222222222222222222211111110000000000000000000000000000000", "000000000000000000000000000000001111112222222222225411443333223322222222222222222221222222222111111100000000000000000000000000000000", "000000000000000000000000000000001111111111111111124412441222221111111111111111221111111111111111111100000000000000000000000000000000", "000000000000000000000000000000001111111111111111123303331111111111111111111111111111111111111111111000000000000000000000000000000000", "000000000000000000000000000000000111111111111111122202310000001011111111111111111111111111111111110000000000000000000000000000000000", "000000000000000000000000000000000111111111111111132113211111111111111111111111111111111111111111100000000000000000000000000000000000", "000000000000000000000000000000000001111111111111232023211111111111111111111111100111111111111111100000000000000000000000000000000000", "000000000000000000000000000000000000011111111111232022211111111111111111111111111111111111111110000000000000000000000000000000000000", "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"]; }
+  rgb() {
+    const h = (this.props.accent ?? '#4ade80').replace('#', '');
+    const n = parseInt(h.length === 3 ? h.split('').map((c) => c + c).join('') : h, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  initAscii() {
+    const g = this.grid(); const rows = g.length; const cols = g[0].length;
+    this.fs = 10; this.cw = 6; this.lh = 10.8; this.cols = cols; this.rows = rows;
+    this.W = cols * this.cw; this.H = rows * this.lh;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.cv.width = Math.round(this.W * dpr); this.cv.height = Math.round(this.H * dpr);
+    this.cv.style.aspectRatio = this.W + ' / ' + this.H;
+    this.ctx = this.cv.getContext('2d'); this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    this.cells = []; this.touched = new Float64Array(rows * cols).fill(-1e9); this.str = new Float32Array(rows * cols); this.jit = new Float32Array(rows * cols).map(() => Math.random());
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+      const b = +g[y][x]; if (b) this.cells.push({ i: y * cols + x, x: x * this.cw, y: y * this.lh, b });
+    }
+    this.reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.img = new Image();
+    this.img.onload = () => {
+      const now = performance.now();
+      if (!this.reduce) for (const c of this.cells) { this.touched[c.i] = now + (c.y / this.lh) * 18 + Math.random() * 220 - this.HOLD; this.str[c.i] = 1; }
+      this.kick();
+    };
+    this.sweepTimer = setInterval(() => {
+      if (!this.cv || this.reduce || !this.img.complete || !this.isNarrow()) return;
+      const W = this.W, H = this.H; const cx = W * 0.5, cy = H * 0.42;
+      const ang = Math.random() * Math.PI * 2; const len = W * (0.22 + Math.random() * 0.16);
+      const ox = (Math.random() - 0.5) * W * 0.18, oy = (Math.random() - 0.5) * H * 0.22;
+      const ax = cx + ox - Math.cos(ang) * len, ay = cy + oy - Math.sin(ang) * len;
+      const bx = cx + ox + Math.cos(ang) * len, by = cy + oy + Math.sin(ang) * len;
+      const bend = (Math.random() - 0.5) * len * 1.2;
+      const qx = (ax + bx) / 2 - Math.sin(ang) * bend, qy = (ay + by) / 2 + Math.cos(ang) * bend;
+      let j = 0; const steps = 24;
+      const go = () => { if (!this.ctx) return; const u = j / steps, v = 1 - u; this.touch(v * v * ax + 2 * u * v * qx + u * u * bx, v * v * ay + 2 * u * v * qy + u * u * by); this.kick(); if (++j <= steps) setTimeout(go, 26); };
+      go();
+    }, 3400);
+    this.img.src = '/_blob/b0e871142070bc2ca3353ecf82100f23';
+  }
+  level(i, now) {
+    if (!this.str[i]) return 0;
+    const age = now - this.touched[i]; if (age < 0) return -1;
+    const hold = this.HOLD * (0.55 + 0.9 * this.jit[i]);
+    if (age < hold) return 1;
+    const f = 1 - (age - hold) / this.FADE; return f > 0 ? f : 0;
+  }
+  isNarrow() { const f = this.cv && this.cv.closest('figure'); return !!f && f.getBoundingClientRect().width < 460; }
+  touch(x, y) {
+    const now = performance.now(); const R = this.isNarrow() ? 17 : 30;
+    const x0 = Math.max(0, Math.floor((x - R) / this.cw)), x1 = Math.min(this.cols - 1, Math.ceil((x + R) / this.cw));
+    const y0 = Math.max(0, Math.floor((y - R) / this.lh)), y1 = Math.min(this.rows - 1, Math.ceil((y + R) / this.lh));
+    for (let cy = y0; cy <= y1; cy++) for (let cx = x0; cx <= x1; cx++) {
+      const i = cy * this.cols + cx; const dx = cx * this.cw + 3 - x, dy = cy * this.lh + 5 - y;
+      const edge = R * (0.7 + 0.3 * this.jit[i]);
+      if (dx * dx + dy * dy < edge * edge) { this.str[i] = 1; this.touched[i] = now; }
+    }
+  }
+  kick() { if (!this.raf) this.raf = requestAnimationFrame((t) => this.frame(t)); }
+  frame(now) {
+    this.raf = 0; const ctx = this.ctx; if (!ctx || !this.img || !this.img.complete) return;
+    const RAMP = ' .:-=+*#%@'; const GLYPH = '01<>/{}[]#$%&*+=;:~';
+    const HOLD = this.HOLD, FADE = this.FADE;
+    ctx.clearRect(0, 0, this.W, this.H);
+    ctx.globalAlpha = 1; ctx.drawImage(this.img, 0, 0, this.W, this.H);
+    ctx.font = '500 ' + this.fs + 'px "Geist Mono", ui-monospace, monospace'; ctx.textBaseline = 'top';
+    let live = false;
+    for (const c of this.cells) {
+      const k = this.level(c.i, now);
+      if (k === 0) continue;
+      live = true;
+      if (k < 0) { ctx.globalAlpha = 1; ctx.fillStyle = '#080a09'; ctx.fillRect(c.x, c.y, this.cw, this.lh); continue; }
+      ctx.globalAlpha = Math.min(1, k * 1.15); ctx.fillStyle = '#080a09'; ctx.fillRect(c.x, c.y, this.cw, this.lh);
+      ctx.globalAlpha = k * (0.45 + 0.55 * (c.b / 9)); ctx.fillStyle = '#f2f4f2';
+      ctx.fillText(RAMP[c.b], c.x, c.y);
+    }
+    ctx.globalAlpha = 1;
+    if (live) this.kick();
+  }
+  bgMode() { return this.props.bg ?? 'letters'; }
+  initBg() {
+    const cv = this.bg; this.bctx = cv.getContext('2d');
+    const fit = () => {
+      const r = cv.getBoundingClientRect(); const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      this.bw = r.width; this.bh = r.height; cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+      this.bctx.setTransform(dpr, 0, 0, dpr, 0, 0); this.layoutBg(); this.kickBg();
+    };
+    this.bgReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (window.ResizeObserver) { this.bgRO = new ResizeObserver(fit); this.bgRO.observe(cv); }
+    this.bgVisible = true;
+    this.onVis = () => this.kickBg(); document.addEventListener('visibilitychange', this.onVis);
+    if (window.IntersectionObserver) { this.bgIO = new IntersectionObserver((en) => { this.bgVisible = en[0].isIntersecting; if (this.bgVisible) this.kickBg(); }); this.bgIO.observe(cv); }
+    fit();
+  }
+  layoutBg() {
+    const m = this.bgMode(); const W = this.bw, H = this.bh;
+    if (m === 'dots') {
+      const gap = 26; this.dots = [];
+      for (let y = gap / 2; y < H; y += gap) for (let x = gap / 2; x < W; x += gap) this.dots.push({ x, y, ox: 0, oy: 0 });
+    } else if (m === 'letters') {
+      this.lfs = 15; this.lcw = 11; this.llh = 20;
+      this.lcols = Math.ceil(W / this.lcw); this.lrows = Math.ceil(H / this.llh);
+      const n = this.lcols * this.lrows; this.lch = new Array(n); this.lcol = new Float32Array(n); this.ltgt = new Float32Array(n);
+      for (let i = 0; i < n; i++) { this.lch[i] = this.rndChar(); this.lcol[i] = Math.random(); this.ltgt[i] = this.lcol[i]; }
+      this.lLast = 0;
+    } else if (m === 'threads') {
+      this.tPhase = Math.random() * 100;
+    }
+  }
+  rndChar() { const s = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$&*()-_+=/[]{};:<>,'; return s[(Math.random() * s.length) | 0]; }
+  kickBg() { if (!this.bgVisible || document.hidden) return; if (!this.bgRaf && this.bctx) this.bgRaf = requestAnimationFrame((t) => this.drawBg(t)); }
+  drawBg(now) {
+    this.bgRaf = 0; const ctx = this.bctx; if (!ctx) return;
+    const m = this.bgMode(); const W = this.bw, H = this.bh; const [ar, ag, ab] = this.rgb();
+    ctx.clearRect(0, 0, W, H);
+    let again = false;
+    if (m === 'dots') {
+      const mo = this.bgMouse; const R = 150;
+      for (const d of this.dots) {
+        let k = 0, tx = 0, ty = 0;
+        if (mo) { const dx = d.x - mo.x, dy = d.y - mo.y, dist = Math.sqrt(dx * dx + dy * dy); if (dist < R) { k = 1 - dist / R; k = k * k * (3 - 2 * k); const push = 9 * k; tx = dist ? dx / dist * push : 0; ty = dist ? dy / dist * push : 0; } }
+        d.ox += (tx - d.ox) * 0.18; d.oy += (ty - d.oy) * 0.18;
+        if (Math.abs(tx - d.ox) > 0.05 || Math.abs(ty - d.oy) > 0.05) again = true;
+        d.k = (d.k || 0) + (k - (d.k || 0)) * 0.2; if (Math.abs(k - d.k) > 0.01) again = true;
+        const kk = d.k;
+        ctx.globalAlpha = 0.15 + 0.7 * kk;
+        ctx.fillStyle = kk > 0.02 ? 'rgb(' + Math.round(255 + (ar - 255) * kk) + ',' + Math.round(255 + (ag - 255) * kk) + ',' + Math.round(255 + (ab - 255) * kk) + ')' : '#ffffff';
+        const s = 1.2 + 1.2 * kk; ctx.fillRect(d.x + d.ox - s, d.y + d.oy - s, s * 2, s * 2);
+      }
+    } else if (m === 'letters') {
+      if (!this.bgReduce && now - this.lLast > 70) {
+        this.lLast = now; const n = this.lch.length; const u = Math.max(1, (n * 0.04) | 0);
+        for (let j = 0; j < u; j++) { const i = (Math.random() * n) | 0; this.lch[i] = this.rndChar(); this.ltgt[i] = Math.random(); }
+      }
+      ctx.font = '500 ' + this.lfs + 'px "Geist Mono", ui-monospace, monospace'; ctx.textBaseline = 'top';
+      const mo = this.bgMouse;
+      for (let y = 0; y < this.lrows; y++) for (let x = 0; x < this.lcols; x++) {
+        const i = y * this.lcols + x; this.lcol[i] += (this.ltgt[i] - this.lcol[i]) * 0.08;
+        const px = x * this.lcw, py = y * this.llh; let a = 0.025 + 0.085 * this.lcol[i];
+        if (mo) { const dx = px - mo.x, dy = py - mo.y; const dd = dx * dx + dy * dy; if (dd < 160 * 160) a += 0.3 * (1 - Math.sqrt(dd) / 160); }
+        ctx.globalAlpha = a; ctx.fillStyle = this.lcol[i] > 0.82 ? 'rgb(' + ar + ',' + ag + ',' + ab + ')' : '#cfd6cf';
+        ctx.fillText(this.lch[i], px, py);
+      }
+      const g = ctx.createRadialGradient(W * 0.5, H * 0.45, Math.min(W, H) * 0.1, W * 0.5, H * 0.45, Math.max(W, H) * 0.75);
+      g.addColorStop(0, 'rgba(10,11,10,0.55)'); g.addColorStop(1, 'rgba(10,11,10,0)');
+      ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      again = !this.bgReduce;
+    } else if (m === 'threads') {
+      const t = this.bgReduce ? 0 : now / 1000 * 0.35 + this.tPhase; const mo = this.bgMouse;
+      const lines = 7;
+      for (let l = 0; l < lines; l++) {
+        const f = l / (lines - 1); const base = H * (0.38 + 0.26 * f);
+        ctx.beginPath();
+        for (let x = 0; x <= W; x += 6) {
+          const u = x / W;
+          let y = base + Math.sin(u * 5.2 + t * (1 + f * 0.6) + l * 0.7) * (26 + 18 * f) + Math.sin(u * 13 + t * 1.7 + l) * 7;
+          if (mo) { const dx = x - mo.x; const infl = Math.exp(-(dx * dx) / (2 * 120 * 120)); y += (mo.y - y) * 0.18 * infl; }
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.globalAlpha = 0.10 + 0.22 * (1 - Math.abs(f - 0.5) * 2); ctx.strokeStyle = 'rgb(' + ar + ',' + ag + ',' + ab + ')'; ctx.lineWidth = 1.1; ctx.stroke();
+      }
+      again = !this.bgReduce;
+    }
+    ctx.globalAlpha = 1;
+    if (again) this.kickBg();
+  }
+  componentDidUpdate(prev) { if (prev.accent !== this.props.accent) { this.kick(); this.kickBg(); } if (prev.bg !== this.props.bg && this.bctx) { this.layoutBg(); this.kickBg(); } }
+  componentWillUnmount() { if (this.bgRaf) cancelAnimationFrame(this.bgRaf); if (this.bgRO) this.bgRO.disconnect(); if (this.bgIO) this.bgIO.disconnect(); if (this.onVis) document.removeEventListener('visibilitychange', this.onVis); this.bctx = null; if (this.raf) cancelAnimationFrame(this.raf); if (this.sweepTimer) clearInterval(this.sweepTimer); this.ctx = null; }
+  renderVals() {
+    const accent = this.props.accent ?? '#4ade80';
+    const f = this.state.filter;
+    const kinds = { zawaya: 'client', farchat: 'client', kidz: 'client', dari: 'client', ma3ak: 'hardware', mo3amala: 'personal', nextthursday: 'personal', proxy: 'personal' };
+    const show = {}; Object.keys(kinds).forEach((k) => { show[k] = f === 'all' || kinds[k] === f; });
+    const tabs = [['all', 'all'], ['client', 'client work'], ['personal', 'personal'], ['hardware', 'hardware']].map(([id, label]) => ({
+      label, pressed: f === id ? 'true' : 'false',
+      pick: () => this.setState({ filter: id }),
+      style: 'min-height: 40px; padding: 0 16px; border-radius: 999px; cursor: pointer; font: inherit; ' + (f === id ? 'border: 1px solid ' + accent + '; background: ' + accent + '; color: #04210f; font-weight: 700' : 'border: 1px solid rgba(255,255,255,0.12); background: transparent; color: #a3aaa3')
+    }));
+    let s = 7; const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+    const lv = ['rgba(255,255,255,0.06)', 'rgba(74,222,128,0.25)', 'rgba(74,222,128,0.5)', 'rgba(74,222,128,0.75)', accent];
+    const weeks = [];
+    for (let w = 0; w < 53; w++) {
+      const days = [];
+      const busy = 0.35 + 0.45 * Math.sin(w / 6) * Math.sin(w / 6);
+      for (let d = 0; d < 7; d++) { const x = rnd(); const l = x > busy ? 0 : x > busy * 0.6 ? 1 : x > busy * 0.3 ? 2 : x > busy * 0.12 ? 3 : 4; days.push({ style: 'display:block;aspect-ratio:1;border-radius:3px;background:' + lv[d > 4 && l > 1 ? l - 1 : l] }); }
+      weeks.push({ days });
+    }
+    const cells = [].concat(...weeks.map((w) => w.days));
+    const FAQ = [["What's your typical timeline?", "Depends on scope. A focused feature can be days, a full build is usually weeks. I'll give a real estimate after the discovery call."], ["What do you charge?", "Projects start around $200 to $300 as a base, then the final number depends on scope, timeline, and complexity. I'll give you a clear quote after the discovery call, no surprise costs."], ["Do you work with clients outside Lebanon?", "Yes, I work remotely with clients anywhere, async-friendly with regular check-ins."], ["What's your tech stack?", "It depends on the project. I lean on JavaScript and TypeScript most, React and Node especially, but I've also shipped things in PHP and Laravel, Python, and native mobile with React Native. I'd rather use the right tool for what you're building than force everything through one stack."], ["How do we get started?", "Reach out through the form below or email me directly, and I'll follow up to set up a quick call."]];
+    const faqs = FAQ.map(([q, a], i) => { const open = this.state.faq === i; return { q, a, open, expanded: open ? 'true' : 'false', toggle: () => this.setState({ faq: open ? -1 : i }), iconStyle: 'flex: 0 0 auto; font-family: Geist Mono, monospace; font-size: 22px; line-height: 1; transition: transform .2s ease; color: ' + (open ? accent : '#8f968f') + '; transform: rotate(' + (open ? 45 : 0) + 'deg)' }; });
+    return { accent, intro: this.props.intro ?? true, setBg: this.setBg, onBgMove: this.onBgMove, onBgLeave: this.onBgLeave, tabs, show, weeks, cells, faqs, expClass: this.state.expOpen ? '' : 'kh-expclosed', expLabel: this.state.expOpen ? 'show less' : 'show 2 more', toggleExp: this.toggleExp, paletteOpen: this.state.paletteOpen, openPalette: this.openPalette, closePalette: this.closePalette, setCanvas: this.setCanvas, onMove: this.onMove, onLeave: this.onLeave };
+  }
+}
+</script>
+</body>
+</html>

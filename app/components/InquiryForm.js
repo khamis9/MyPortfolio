@@ -1,6 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { contact } from "@/lib/content";
+
+const label = "kh-t13 flex flex-col gap-1.5 font-mono text-[13px] text-muted-2";
+const field =
+  "rounded-[10px] border border-white/12 bg-bg px-3.5 font-sans text-[16px] text-text";
 
 export default function InquiryForm() {
   const [status, setStatus] = useState(null); // null | "sending" | "ok" | "error"
@@ -19,7 +24,6 @@ export default function InquiryForm() {
         body: JSON.stringify({
           name: data.get("name"),
           email: data.get("email"),
-          company: data.get("company"),
           message: data.get("message"),
           website: data.get("website"), // honeypot
         }),
@@ -35,35 +39,20 @@ export default function InquiryForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mx-auto flex max-w-xl flex-col gap-3.5">
-      <div className="flex flex-wrap gap-3">
-        <input
-          name="name"
-          type="text"
-          placeholder="Your name"
-          required
-          maxLength={60}
-          className="min-w-[180px] flex-1 rounded-lg border border-border bg-surface-2 px-3.5 py-2.5 focus:outline-2 focus:outline-accent-2"
-        />
-        <input
-          name="email"
-          type="email"
-          placeholder="Your email"
-          required
-          maxLength={120}
-          className="min-w-[180px] flex-1 rounded-lg border border-border bg-surface-2 px-3.5 py-2.5 focus:outline-2 focus:outline-accent-2"
-        />
-      </div>
+    <form
+      onSubmit={handleSubmit}
+      className="flex min-w-0 flex-[1_1_420px] flex-col gap-3.5 rounded-[14px] border border-white/8 bg-card-2 p-7"
+    >
+      <label className={label}>
+        {contact.fields.name}
+        <input type="text" name="name" required maxLength={60} className={`${field} min-h-11`} />
+      </label>
+      <label className={label}>
+        {contact.fields.email}
+        <input type="email" name="email" required maxLength={120} className={`${field} min-h-11`} />
+      </label>
 
-      <input
-        name="company"
-        type="text"
-        placeholder="Company / project name (optional)"
-        maxLength={60}
-        className="rounded-lg border border-border bg-surface-2 px-3.5 py-2.5 focus:outline-2 focus:outline-accent-2"
-      />
-
-      {/* Honeypot field — hidden from real users, catches simple bots */}
+      {/* Honeypot: hidden from real users, catches simple bots. */}
       <input
         name="website"
         type="text"
@@ -73,27 +62,28 @@ export default function InquiryForm() {
         aria-hidden="true"
       />
 
-      <textarea
-        name="message"
-        rows={4}
-        placeholder="What are you trying to build?"
-        required
-        maxLength={1000}
-        className="resize-y rounded-lg border border-border bg-surface-2 px-3.5 py-2.5 focus:outline-2 focus:outline-accent-2"
-      />
-
+      <label className={label}>
+        {contact.fields.message}
+        <textarea
+          name="message"
+          rows={4}
+          required
+          maxLength={1000}
+          className={`${field} resize-y py-3`}
+        />
+      </label>
       <button
         type="submit"
         disabled={status === "sending"}
-        className="rounded-lg bg-accent px-6 py-3 font-semibold text-on-accent transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+        className="min-h-12 cursor-pointer rounded-[10px] border-0 bg-accent font-sans text-[16px] font-semibold text-on-accent disabled:opacity-60"
       >
-        {status === "sending" ? "Sending…" : "Send message"}
+        {status === "sending" ? contact.sending : contact.submit}
       </button>
 
       {status === "ok" && (
-        <p className="font-mono text-sm text-accent-2">Thanks, I&apos;ll get back to you soon.</p>
+        <p className="font-mono text-[13px] text-accent">{contact.success}</p>
       )}
-      {status === "error" && <p className="font-mono text-sm text-red-400">{errorMsg}</p>}
+      {status === "error" && <p className="font-mono text-[13px] text-red-400">{errorMsg}</p>}
     </form>
   );
 }

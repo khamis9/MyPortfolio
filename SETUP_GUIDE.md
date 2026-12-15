@@ -34,14 +34,14 @@ alter table reviews enable row level security;
 create policy "Public read" on reviews
   for select using (true);
 
--- Anyone can submit a review (this is what makes it "fully automatic")
-create policy "Public insert" on reviews
-  for insert with check (true);
+-- No public insert policy: the API route inserts with the server-only
+-- service role key, which bypasses RLS.
 ```
 
 3. Go to **Settings → API** in Supabase. Copy:
    - **Project URL**
    - **anon public** key
+   - **service_role** key (secret, server only, never prefix it with NEXT_PUBLIC)
 
 4. In this project, copy `.env.local.example` to `.env.local` and paste
    those two values in:
@@ -49,6 +49,7 @@ create policy "Public insert" on reviews
 ```
 NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-public-key
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
 ```
 
 Reviews submitted on the site will now show up instantly for everyone —
@@ -72,17 +73,21 @@ create table inquiries (
 
 alter table inquiries enable row level security;
 
--- Anyone can submit an inquiry
-create policy "Public insert" on inquiries
-  for insert with check (true);
+-- No public insert policy: the API route inserts with the service role key.
 
 -- No public read policy — inquiries are private. View them in the
 -- Supabase dashboard's Table Editor (you're authenticated there, so
 -- RLS doesn't block you).
 ```
 
-No new env vars needed — it reuses the same `NEXT_PUBLIC_SUPABASE_URL` and
-`NEXT_PUBLIC_SUPABASE_ANON_KEY` from step 2.
+Inquiries are also emailed to you through Resend. Add `RESEND_API_KEY` and
+`CONTACT_TO_EMAIL` (optionally `CONTACT_FROM_EMAIL`); see `.env.local.example`.
+The GitHub graph needs `GITHUB_TOKEN`.
+
+**Already have the tables from an older version of this guide?** Run
+`drop policy "Public insert" on reviews;` and
+`drop policy "Public insert" on inquiries;` after deploying with
+`SUPABASE_SERVICE_ROLE_KEY` set.
 
 ## 3. Run it locally
 

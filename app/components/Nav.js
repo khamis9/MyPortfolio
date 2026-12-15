@@ -1,65 +1,38 @@
-"use client";
-
-import { useState } from "react";
-
-const TABS = [
-  { href: "#about", label: "about.js" },
-  { href: "#projects", label: "projects.js" },
-  { href: "#skills", label: "skills.js" },
-  { href: "#services", label: "services.js" },
-  { href: "#reviews", label: "reviews.js" },
-  { href: "#faq", label: "faq.js" },
-  { href: "#contact", label: "contact.js" },
-];
+import Logo from "./Logo";
+import Icon from "./Icon";
+import NavMenuButton from "./NavMenuButton";
+import { site, nav } from "@/lib/content";
 
 export default function Nav() {
-  const [open, setOpen] = useState(false);
-
   return (
-    <header className="sticky top-0 z-20 flex h-14 items-center gap-6 border-b border-border bg-bg/85 px-4 backdrop-blur-md sm:px-8">
-      <span className="font-mono font-bold tracking-wide">
-        <span className="text-accent-2">&lt;</span>Kham<span className="text-accent">;</span>s
-        <span className="text-accent-2">&gt;</span>
-      </span>
-
-      <nav className="ml-2 hidden flex-1 gap-1 lg:flex">
-        {TABS.map((t) => (
-          <a
-            key={t.href}
-            href={t.href}
-            className="flex items-center gap-2 rounded-t-lg border border-transparent px-3.5 py-2 font-mono text-sm text-text-muted transition-colors hover:bg-surface hover:text-text"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-text-muted" />
-            {t.label}
-          </a>
-        ))}
-      </nav>
-
-      <button
-        aria-label="Open menu"
-        aria-expanded={open}
-        onClick={() => setOpen((v) => !v)}
-        className="ml-auto flex flex-col gap-1 p-2 lg:hidden"
+    <header className="kh-header sticky top-4 z-30 flex justify-center px-5 pt-4">
+      <nav
+        aria-label="Main"
+        className="kh-navpill kh-t13 flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-white/9 bg-[rgba(12,14,12,0.82)] py-1.5 pr-1.5 pl-[18px] font-mono text-[13px] backdrop-blur-[14px]"
       >
-        <span className="h-0.5 w-5 bg-text" />
-        <span className="h-0.5 w-5 bg-text" />
-        <span className="h-0.5 w-5 bg-text" />
-      </button>
-
-      {open && (
-        <nav className="absolute left-0 right-0 top-14 flex flex-col gap-1 border-b border-border bg-bg p-2 lg:hidden">
-          {TABS.map((t) => (
-            <a
-              key={t.href}
-              href={t.href}
-              onClick={() => setOpen(false)}
-              className="rounded-lg px-3.5 py-2 font-mono text-sm text-text-muted hover:bg-surface hover:text-text"
-            >
-              {t.label}
+        <a
+          href="#top"
+          className="mr-2.5 text-[15px] font-bold tracking-[0.02em] text-[#f2f4f2]"
+        >
+          <Logo />
+        </a>
+        <div className="kh-navlinks flex gap-0.5">
+          {nav.links.map((l) => (
+            <a key={l.href} href={l.href} className="kh-link px-3 py-2 text-muted-2">
+              {l.label}
             </a>
           ))}
-        </nav>
-      )}
+        </div>
+        <NavMenuButton />
+        <a
+          href={site.cv}
+          download={site.cvFilename}
+          className="flex min-h-9 items-center gap-1.5 rounded-full bg-accent px-4 font-bold text-on-accent"
+        >
+          <Icon name="file" size={16} />
+          {nav.cvLabel}
+        </a>
+      </nav>
     </header>
   );
 }

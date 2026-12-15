@@ -1,35 +1,42 @@
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
-import Stats from "./components/Stats";
+import Marquee from "./components/Marquee";
 import About from "./components/About";
-import Projects from "./components/Projects";
-import Skills from "./components/Skills";
+import Work from "./components/Work";
+import Experience from "./components/Experience";
 import Services from "./components/Services";
+import Github from "./components/Github";
+import Stack from "./components/Stack";
 import Reviews from "./components/Reviews";
 import FAQ from "./components/FAQ";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import Loader from "./components/Loader";
+import CommandMenu from "./components/CommandMenu";
 
-// Reviews and the contact form read/write Supabase on every visit — force
-// this route to render per-request instead of being frozen at build time.
-export const dynamic = "force-dynamic";
+// Rebuild at most every 6 hours so GitHub contributions and reviews stay fresh.
+export const revalidate = 21600;
 
 export default function Home() {
   return (
-    <>
+    <div className="kh-root">
+      <Loader />
       <Nav />
       <main>
         <Hero />
-        <Stats />
+        <Marquee />
         <About />
-        <Projects />
-        <Skills />
+        <Work />
+        <Experience />
         <Services />
+        <Github />
+        <Stack />
         <Reviews />
         <FAQ />
         <Contact />
       </main>
       <Footer />
-    </>
+      <CommandMenu />
+    </div>
   );
 }

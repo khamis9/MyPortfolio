@@ -1,29 +1,51 @@
-import { JetBrains_Mono, Inter } from "next/font/google";
-import ThemeBackground from "./components/ThemeBackground";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
-  weight: ["400", "500", "700", "800"],
+  weight: ["400", "500", "600"],
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "700"],
 });
+
+const SITE_URL = "https://khamiso.dev";
+const TITLE = "Hussein Khamis, Full-Stack Developer";
+const DESCRIPTION =
+  "Full-stack developer from Beirut. I build web, mobile and desktop software for real businesses, from the database to the last pixel.";
 
 export const metadata = {
-  title: "Hussein Khamis, Full-Stack Developer",
-  description: "Hussein Khamis, Full-Stack Developer. Projects, skills, and contact.",
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Hussein Khamis",
+    title: TITLE,
+    description: DESCRIPTION,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+};
+
+export const viewport = {
+  themeColor: "#0a0b0a",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={`${jetbrainsMono.variable} ${inter.variable} antialiased bg-bg text-text`}>
-        <ThemeBackground />
+      <body className={`${geist.variable} ${geistMono.variable}`}>
         {children}
       </body>
     </html>

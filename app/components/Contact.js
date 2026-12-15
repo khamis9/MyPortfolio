@@ -1,21 +1,31 @@
+import Section from "./Section";
+import SectionHeading from "./SectionHeading";
 import InquiryForm from "./InquiryForm";
+import { site, contact } from "@/lib/content";
+
+const link = "flex min-h-11 items-center text-text";
 
 export default function Contact() {
   return (
-    <section id="contact" className="border-t border-border bg-surface/40 px-6 py-14 sm:py-20">
-      <div className="mx-auto mb-12 max-w-2xl text-center">
-        <span className="font-mono text-sm text-accent-2">// contact.js</span>
-        <h2 className="mt-1 font-mono text-3xl sm:text-4xl">
-          Got an idea? <span className="text-accent">Let&apos;s make it real.</span>
-        </h2>
-        <p className="mt-3 text-text-muted">
-          Tell me what you&apos;re building, and I&apos;ll follow up to set up a quick call.
-        </p>
-      </div>
-
-      <div className="mx-auto max-w-4xl">
+    <Section id="contact" className="pb-24">
+      <SectionHeading n={contact.n} title={contact.title} />
+      <div className="flex flex-wrap gap-12">
+        <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-6">
+          <p className="font-mono text-[clamp(36px,5vw,60px)] leading-[1.02] font-bold tracking-[-0.04em] text-ink">
+            {contact.headline[0]}
+            <br />
+            {contact.headline[1]}
+            <span className="text-accent">?</span>
+          </p>
+          <p className="max-w-[28em] text-muted-2">{contact.text}</p>
+          <div className="flex flex-col gap-1 font-mono text-[15px]">
+            <a href={`mailto:${site.email}`} className={link}>{site.email}</a>
+            <a href={site.whatsapp} className={link}>{site.whatsappLabel}</a>
+            <a href={site.github} className={link}>{site.githubLabel}</a>
+          </div>
+        </div>
         <InquiryForm />
       </div>
-    </section>
+    </Section>
   );
 }

@@ -1,62 +1,61 @@
-import { getSupabase } from "@/lib/supabase";
+import Section from "./Section";
+import SectionHeading from "./SectionHeading";
 import ReviewForm from "./ReviewForm";
+import { getSupabase } from "@/lib/supabase";
+import { reviews } from "@/lib/content";
 
 async function getReviews() {
   const supabase = getSupabase();
-  if (!supabase) return { reviews: [], configured: false };
+  if (!supabase) return [];
 
   const { data, error } = await supabase
     .from("reviews")
     .select("id, name, role, rating, message, created_at")
     .order("created_at", { ascending: false })
-    .limit(50);
+    .limit(12);
 
-  if (error) return { reviews: [], configured: true };
-  return { reviews: data, configured: true };
+  return error || !data ? [] : data;
 }
 
 export default async function Reviews() {
-  const { reviews, configured } = await getReviews();
+  const items = await getReviews();
+  // The list only shows once there are enough reviews to fill it; the
+  // write-a-review card is always there, full width when the list is hidden.
+  const showList = items.length >= reviews.minToShow;
 
+  const { cta } = reviews;
   return (
-    <section id="reviews" className="mx-auto max-w-4xl px-6 py-14 sm:py-20">
-      <div className="mb-10">
-        <span className="font-mono text-sm text-accent-2">// reviews.js</span>
-        <h2 className="mt-1 font-mono text-2xl sm:text-3xl">Reviews</h2>
-      </div>
-
-      {!configured && (
-        <p className="mb-8 rounded-lg border border-border bg-surface p-4 font-mono text-sm text-text-muted">
-          Reviews aren&apos;t connected yet. Add your Supabase keys in <code>.env.local</code> (see README.md) to turn this on.
-        </p>
-      )}
-
-      {configured && reviews.length === 0 && (
-        <p className="mb-8 font-mono text-text-muted">No reviews yet. Be the first to leave one below.</p>
-      )}
-
-      {reviews.length > 0 && (
-        <div className="mb-12 grid grid-cols-1 gap-5 sm:grid-cols-2">
-          {reviews.map((r) => (
-            <div key={r.id} className="rounded-xl border border-border bg-surface p-5">
-              <div className="mb-2 flex items-center justify-between">
-                <span className="text-3xl leading-none text-accent-2 opacity-60">&ldquo;</span>
-                <span className="tracking-widest text-accent">
-                  {"★".repeat(r.rating)}
-                  <span className="text-border">{"★".repeat(5 - r.rating)}</span>
-                </span>
-              </div>
-              <p className="mb-3 text-[0.95rem]">{r.message}</p>
-              <p className="font-mono text-sm text-text-muted">
-                {r.name}
-                {r.role && <span className="opacity-70"> · {r.role}</span>}
-              </p>
-            </div>
+    <Section id="reviews">
+      <SectionHeading n={reviews.n} title={reviews.title} />
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(340px,100%),1fr))] gap-4">
+        {showList &&
+          items.map((r) => (
+          <figure
+            key={r.id}
+            className="flex flex-col gap-[18px] rounded-[14px] border border-white/8 bg-card-2 p-7"
+          >
+            <span
+              role="img"
+              aria-label={`${r.rating} out of 5 stars`}
+              className="font-mono tracking-[0.2em] text-accent"
+            >
+              {"★".repeat(r.rating)}
+              <span className="text-white/15">{"★".repeat(5 - r.rating)}</span>
+            </span>
+            <blockquote className="text-[22px] leading-[1.45] text-ink">
+              {`"${r.message}"`}
+            </blockquote>
+            <figcaption className="kh-t13 font-mono text-[13px] text-muted">
+              {r.role ? `${r.name} · ${r.role}` : r.name}
+            </figcaption>
+          </figure>
           ))}
+        <div className="flex flex-col items-start justify-center gap-3.5 rounded-[14px] border border-dashed border-white/14 p-7">
+          <span className="text-[20px] font-semibold text-ink">{cta.title}</span>
+          <span className="text-muted-2">{cta.text}</span>
+          <ReviewForm />
         </div>
-      )}
-
-      <ReviewForm />
-    </section>
+      </div>
+    </Section>
   );
 }

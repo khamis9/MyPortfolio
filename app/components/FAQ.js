@@ -1,72 +1,62 @@
 "use client";
 
 import { useState } from "react";
+import Section from "./Section";
+import SectionHeading from "./SectionHeading";
+import { faq } from "@/lib/content";
 
-const FAQS = [
-  {
-    q: "What's your typical timeline?",
-    a: "Depends on scope. A focused feature can be days, a full build is usually weeks. I'll give a real estimate after the discovery call.",
-  },
-  {
-    q: "What do you charge?",
-    a: "Projects start around $200 to $300 as a base, then the final number depends on scope, timeline, and complexity. I'll give you a clear quote after the discovery call, no surprise costs.",
-  },
-  {
-    q: "Do you work with clients outside Lebanon?",
-    a: "Yes, I work remotely with clients anywhere, async-friendly with regular check-ins.",
-  },
-  {
-    q: "What's your tech stack?",
-    a: "It differs from each project. I lean on JavaScript and TypeScript most, React and Node especially, but I've also shipped things in PHP and Laravel, Python, and native mobile with React Native. I'd rather use the right tool for what you're building than force everything through one stack.",
-  },
-  {
-    q: "How do we get started?",
-    a: "Reach out through the form below or email me directly, and I'll follow up to set up a quick call.",
-  },
-];
+// One answer open at a time; the first is open by default and the open one
+// can be closed again (-1 = all closed). Open/close animates the row height
+// (grid-template-rows 0fr <-> 1fr), fades the answer and rotates the +,
+// all on the same 280ms ease. motion-reduce turns the animation off.
+const TIMING = "duration-[280ms] ease-in-out motion-reduce:transition-none";
 
 export default function FAQ() {
-  const [openIndex, setOpenIndex] = useState(null);
+  const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section id="faq" className="mx-auto max-w-4xl px-6 py-14 sm:py-20">
-      <div className="mb-10">
-        <span className="font-mono text-sm text-accent-2">// faq.js</span>
-        <h2 className="mt-1 font-mono text-2xl sm:text-3xl">Common questions</h2>
-      </div>
-
-      <div className="flex flex-col divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
-        {FAQS.map((item, i) => {
-          const isOpen = openIndex === i;
+    <Section id="faq">
+      <SectionHeading n={faq.n} title={faq.title} />
+      <div className="flex flex-col border-t border-white/8">
+        {faq.items.map((item, i) => {
+          const open = openIndex === i;
           return (
-            <div key={item.q} className="p-5">
+            <div key={item.q} className="border-b border-white/8">
               <button
                 type="button"
-                onClick={() => setOpenIndex(isOpen ? null : i)}
-                aria-expanded={isOpen}
-                className="flex w-full items-center justify-between gap-4 text-left font-semibold"
+                id={`faq-q-${i}`}
+                aria-expanded={open}
+                aria-controls={`faq-a-${i}`}
+                onClick={() => setOpenIndex(open ? -1 : i)}
+                className="flex min-h-16 w-full cursor-pointer items-center justify-between gap-5 border-0 bg-transparent px-1 py-[18px] text-left font-sans text-[18px] font-semibold text-ink"
               >
-                {item.q}
+                <span>{item.q}</span>
                 <span
-                  className={`shrink-0 font-mono text-accent transition-transform duration-300 ${
-                    isOpen ? "rotate-45" : ""
+                  aria-hidden="true"
+                  className={`flex-none font-mono text-[22px] leading-none transition-[transform,color] ${TIMING} ${
+                    open ? "rotate-45 text-accent" : "text-muted"
                   }`}
                 >
                   +
                 </span>
               </button>
               <div
-                className="faq-panel grid"
-                style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
+                id={`faq-a-${i}`}
+                role="region"
+                aria-labelledby={`faq-q-${i}`}
+                inert={!open}
+                className={`grid transition-[grid-template-rows,opacity] ${TIMING} ${
+                  open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                }`}
               >
                 <div className="overflow-hidden">
-                  <p className="pt-3 text-sm text-text-muted">{item.a}</p>
+                  <p className="max-w-[46em] px-1 pb-[22px] text-muted-2">{item.a}</p>
                 </div>
               </div>
             </div>
           );
         })}
       </div>
-    </section>
+    </Section>
   );
 }
