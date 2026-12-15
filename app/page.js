@@ -15,7 +15,7 @@ import Loader from "./components/Loader";
 import CommandMenu from "./components/CommandMenu";
 
 // Rebuild at most every 6 hours so GitHub contributions and reviews stay fresh.
-export const revalidate = 21600;
+export const revalidate = 600;
 
 export default function Home() {
   return (
