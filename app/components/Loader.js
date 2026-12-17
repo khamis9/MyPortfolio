@@ -1,21 +1,49 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+
+const noopSubscribe = () => () => {};
+const KEY = "kh-loaded";
+
+function seen() {
+  try {
+    return sessionStorage.getItem(KEY) === "1";
+  } catch {
+    return false; // private mode etc.: just show the loader
+  }
+}
+
+// Runs while the HTML is parsed, before first paint: on a repeat visit it hides
+// the server-rendered overlay so there is no flash.
+const HIDE_IF_SEEN = `try{if(sessionStorage.getItem("${KEY}")==="1"){document.currentScript.nextElementSibling.style.display="none"}}catch(e){}`;
 
 // Intro overlay: the semicolon draws, fills and glows, the wordmark slides in,
 // then the overlay lifts away (CSS, ~3.2s) and is removed from the DOM.
 // prefers-reduced-motion hides it via CSS in globals.css.
 export default function Loader() {
-  const [done, setDone] = useState(false);
+  // Already played this session (also covers client-side navigation back home).
+  // Server snapshot is false, so hydration matches; the client value applies
+  // before paint.
+  const seenBefore = useSyncExternalStore(noopSubscribe, seen, () => false);
+  const [finished, setFinished] = useState(false);
+  const done = seenBefore || finished;
 
   useEffect(() => {
-    const t = setTimeout(() => setDone(true), 3300);
+    if (seenBefore) return;
+    const t = setTimeout(() => {
+      try {
+        sessionStorage.setItem(KEY, "1");
+      } catch {}
+      setFinished(true);
+    }, 3300);
     return () => clearTimeout(t);
-  }, []);
+  }, [seenBefore]);
 
   if (done) return null;
 
   return (
+    <>
+    <script dangerouslySetInnerHTML={{ __html: HIDE_IF_SEEN }} />
     <div
       className="kh-loader pointer-events-none fixed inset-0 z-[100] flex items-center justify-center bg-bg"
       aria-hidden="true"
@@ -48,5 +76,6 @@ export default function Loader() {
         </span>
       </div>
     </div>
+    </>
   );
 }
