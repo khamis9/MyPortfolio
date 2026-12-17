@@ -88,9 +88,16 @@ export default function AsciiPortrait() {
 
     const img = new Image();
 
+    let lastT = 0;
     const frame = (now) => {
       raf = 0;
       if (!alive || !img.complete) return;
+      // Phones: ~20fps. Each frame repaints the whole photo plus every live glyph.
+      if (isNarrow() && now - lastT < 50) {
+        kick();
+        return;
+      }
+      lastT = now;
       ctx.clearRect(0, 0, W, H);
       ctx.globalAlpha = 1;
       ctx.drawImage(img, 0, 0, W, H);
@@ -145,8 +152,15 @@ export default function AsciiPortrait() {
     cv.addEventListener("pointercancel", onLeave);
 
     // Random-direction auto sweeps on narrow screens, where there is no hover.
+    // They start after the first touch or scroll, so the page can settle while idle.
+    let interacted = false;
+    const markInteracted = () => {
+      interacted = true;
+    };
+    window.addEventListener("pointerdown", markInteracted, { passive: true });
+    window.addEventListener("scroll", markInteracted, { passive: true });
     sweepTimer = window.setInterval(() => {
-      if (!alive || reduce || !img.complete || !isNarrow()) return;
+      if (!alive || reduce || !interacted || !img.complete || !isNarrow()) return;
       const cx = W * 0.5;
       const cy = H * 0.42;
       const ang = Math.random() * Math.PI * 2;
@@ -186,6 +200,9 @@ export default function AsciiPortrait() {
     img.onload = () => {
       fontReady.then(() => {
         if (!alive) return;
+        // Begin the intro decode when the browser is idle, after hydration.
+        const begin = () => {
+        if (!alive) return;
         const now = performance.now();
         if (!reduce) {
           // Intro decode wave, top to bottom.
@@ -195,6 +212,9 @@ export default function AsciiPortrait() {
           }
         }
         kick();
+        };
+        if (window.requestIdleCallback) window.requestIdleCallback(begin, { timeout: 1200 });
+        else begin();
       });
     };
     img.src = hero.portrait.src;
@@ -203,6 +223,8 @@ export default function AsciiPortrait() {
       alive = false;
       if (raf) cancelAnimationFrame(raf);
       clearInterval(sweepTimer);
+      window.removeEventListener("pointerdown", markInteracted);
+      window.removeEventListener("scroll", markInteracted);
       timeouts.forEach(clearTimeout);
       cv.removeEventListener("pointermove", onMove);
       cv.removeEventListener("pointerdown", onMove);

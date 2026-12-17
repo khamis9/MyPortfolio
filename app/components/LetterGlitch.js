@@ -8,6 +8,10 @@ const FS = 15; // font size
 const CW = 11; // cell width
 const LH = 20; // cell height
 const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$&*()-_+=/[]{};:<>,";
+// Frame gap in ms. Drawing thousands of glyphs is the heaviest thing on the page,
+// so phones get ~8fps and desktops ~20fps; the letters fade slowly anyway.
+const frameMs = () => (window.innerWidth <= 720 ? 125 : 50);
+const ACTIVE_MS = 3000;
 const ACCENT = "rgb(74,222,128)";
 const rndChar = () => CHARS[(Math.random() * CHARS.length) | 0];
 
@@ -35,6 +39,10 @@ export default function LetterGlitch() {
     let col = new Float32Array(0);
     let tgt = new Float32Array(0);
     let lastSwap = 0;
+    let lastFrame = 0;
+    // Phones: the field is drawn once, then only animates for a few seconds after
+    // a touch or scroll. A loop that never stops keeps the CPU busy and drains battery.
+    let activeUntil = 0;
     let mouse = null;
 
     const kick = () => {
@@ -57,9 +65,13 @@ export default function LetterGlitch() {
       lastSwap = 0;
     };
 
+    // Phones: 1x canvas (faint letters, 4x fewer pixels to fill).
+    const isPhone = () => window.innerWidth <= 720;
+    const w0 = isPhone;
+
     const fit = () => {
       const r = cv.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const dpr = w0() ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
       w = r.width;
       h = r.height;
       cv.width = Math.round(w * dpr);
@@ -72,6 +84,14 @@ export default function LetterGlitch() {
     function draw(now) {
       raf = 0;
       if (!alive) return;
+      const dt = now - lastFrame;
+      if (lastFrame && dt < frameMs() && !reduce) {
+        kick();
+        return;
+      }
+      // Keep the fade speed the same as at 60fps (0.08 per 16.7ms).
+      const ease = lastFrame ? 1 - Math.pow(0.92, Math.min(dt, 200) / 16.7) : 0.08;
+      lastFrame = now;
       ctx.clearRect(0, 0, w, h);
 
       if (!reduce && now - lastSwap > 70) {
@@ -90,7 +110,7 @@ export default function LetterGlitch() {
       for (let y = 0; y < rows; y++) {
         for (let x = 0; x < cols; x++) {
           const i = y * cols + x;
-          col[i] += (tgt[i] - col[i]) * 0.08;
+          col[i] += (tgt[i] - col[i]) * ease;
           const px = x * CW;
           const py = y * LH;
           let a = 0.025 + 0.085 * col[i];
@@ -116,7 +136,7 @@ export default function LetterGlitch() {
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, w, h);
 
-      if (!reduce) kick();
+      if (!reduce && (!isPhone() || now < activeUntil)) kick();
     }
 
     const onMove = (e) => {
@@ -128,14 +148,19 @@ export default function LetterGlitch() {
       mouse = null;
       kick();
     };
+    const wake = () => {
+      activeUntil = performance.now() + ACTIVE_MS;
+      kick();
+    };
     const onVis = () => kick();
 
+    host.addEventListener("pointerdown", wake);
+    window.addEventListener("scroll", wake, { passive: true });
     host.addEventListener("pointermove", onMove);
     host.addEventListener("pointerleave", onLeave);
     document.addEventListener("visibilitychange", onVis);
 
     const ro = new ResizeObserver(fit);
-    ro.observe(cv);
 
     // Pause while scrolled out of view.
     const io = new IntersectionObserver((entries) => {
@@ -147,13 +172,22 @@ export default function LetterGlitch() {
     // Redraw once the mono font is in (matters when motion is reduced).
     if (document.fonts) document.fonts.load(fontStr).then(kick, () => {});
 
-    fit();
+    // observe() fires fit() straight away, so this is the real start.
+    const start = () => ro.observe(cv);
+    // Start once the page is interactive instead of competing with hydration.
+    const idle = window.requestIdleCallback
+      ? window.requestIdleCallback(start, { timeout: 2000 })
+      : window.setTimeout(start, 300);
 
     return () => {
       alive = false;
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      else clearTimeout(idle);
       if (raf) cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
+      host.removeEventListener("pointerdown", wake);
+      window.removeEventListener("scroll", wake);
       host.removeEventListener("pointermove", onMove);
       host.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("visibilitychange", onVis);
