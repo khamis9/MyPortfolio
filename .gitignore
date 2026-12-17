@@ -10,3 +10,6 @@ Thumbs.db
 # Claude Code local config/session files — not meant for the repo
 CLAUDE.md
 .claude/
+
+# local design notes and Claude Code prompts
+/design/
