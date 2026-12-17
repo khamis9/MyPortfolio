@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import Icon, { linkIconName } from "./Icon";
 import Section from "./Section";
@@ -8,23 +9,32 @@ import Tag from "./Tag";
 import { work } from "@/lib/content";
 
 function FeaturedCard({ p }) {
-  const cls =
-    "kh-card flex min-w-0 flex-col gap-4 rounded-2xl border border-white/9 bg-card-2 p-7 text-inherit";
-  const body = (
-    <>
+  // The whole card opens the project page (stretched title link); the external
+  // link icon, when there is one, stays a separate link above it.
+  return (
+    <article className="kh-card relative flex min-w-0 flex-col gap-4 rounded-2xl border border-white/9 bg-card-2 p-7 text-inherit">
       <div className="kh-t12 flex items-center justify-between gap-3 font-mono text-[12px] text-muted">
         <span className="flex gap-2.5">
           <span className="text-accent">{p.n}</span>
           <span>{p.meta}</span>
         </span>
         {p.href && (
-          <span className="kh-arrow text-muted">
+          <a
+            href={p.href}
+            aria-label={`Open ${p.title}`}
+            className="kh-arrow relative z-10 text-muted"
+          >
             <Icon name={linkIconName(p.href)} />
-          </span>
+          </a>
         )}
       </div>
       <h3 className="text-[26px] leading-[1.2] font-semibold tracking-[-0.015em] text-ink">
-        {p.title}
+        <Link
+          href={`/work/${p.id}`}
+          className="text-inherit after:absolute after:inset-0 after:content-['']"
+        >
+          {p.title}
+        </Link>
       </h3>
       <p className="box-content flex min-h-[3.1em] items-center rounded-[10px] border border-accent/18 bg-accent/7 px-3.5 py-2.5 font-medium text-[#dff5e6]">
         {p.highlight}
@@ -43,12 +53,7 @@ function FeaturedCard({ p }) {
           <Tag key={t}>{t}</Tag>
         ))}
       </div>
-    </>
-  );
-  return p.href ? (
-    <a href={p.href} className={cls}>{body}</a>
-  ) : (
-    <article className={cls}>{body}</article>
+    </article>
   );
 }
 

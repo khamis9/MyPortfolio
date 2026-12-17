@@ -23,7 +23,8 @@ function filterGroups(query) {
   })).filter((g) => g.items.length > 0);
 }
 
-export default function CommandMenu() {
+// base: "/" on pages other than home so #anchors point home.
+export default function CommandMenu({ base = "" }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
@@ -154,7 +155,7 @@ export default function CommandMenu() {
                 return (
                   <a
                     key={item.href}
-                    href={item.href}
+                    href={item.href.startsWith("#") ? `${base}${item.href}` : item.href}
                     download={item.download}
                     ref={(el) => {
                       itemRefs.current[i] = el;
